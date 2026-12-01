@@ -1,0 +1,3 @@
+"query_area","records","events","sites","missing_event_date","missing_species_id","missing_depth","invalid_or_missing_coordinates","duplicate_obis_id","duplicate_occurrence_id","present","positive_weight","positive_length","positive_count","measurement_supported","without_positive_measurement","species_review_rows","first_event","last_event"
+"channel",61507,521,24,0,9941,11374,0,0,0,61507,5234,5234,0,5234,56273,5125,"2018-08-02","2018-10-16"
+"monterey",83208,729,26,0,14028,26485,0,0,0,83208,5113,5121,0,5121,78087,4688,"2018-07-12","2018-09-28"
