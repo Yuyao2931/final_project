@@ -237,7 +237,7 @@ pal =
   )
 
 dive_map =
-  leaflet() |>
+  leaflet(width = "100%", height = "70vh") |>
   addTiles() |>
   addPolygons(
     data = sanctuary_boundaries,
