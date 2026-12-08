@@ -1,15 +1,20 @@
 ---
 title: "Spacial_map"
-output: github_document
+output: html_document
 ---
 
 ```{r setup, include=FALSE}
 library(tidyverse)
 library(sf)
 library(leaflet)
-```
+library(sass)
 
-The sanctuary assignments were provided in the cleaned survey-event data. Use these existing assignments together with the NOAA sanctuary boundaries to summarize survey locations and prepare the data for interactive mapping.
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
 
 ```{r}
 survey_events =
@@ -31,8 +36,6 @@ fish_records =
   )
 ```
 
-Before combining the species information, summarized the survey-event data at the unique site level. This created one row per survey location with the number of survey events and retained fish records at each site.
-
 ```{r, message=FALSE}
 site_summary =
   survey_events |>
@@ -48,8 +51,6 @@ site_summary =
   ) |>
   ungroup()
 ```
-
-The next step is to summarize the fish records at each survey site so that the final interactive map can display both survey information and marine species information.
 
 ```{r}
 species_richness =
@@ -69,8 +70,6 @@ species_richness =
     name = "species_richness"
   )
 ```
-
-Next, summarized the fish records to identify the species most frequently recorded across survey events at each survey site.
 
 ```{r}
 species_frequency =
@@ -93,8 +92,6 @@ species_frequency =
   )
 ```
 
-To identify the species most commonly recorded at each survey site, need to rank species by the number of survey events in which they were observed and retained species ranked within the top three recording frequencies at each location.
-
 ```{r}
 top_species =
   species_frequency |>
@@ -114,13 +111,71 @@ top_species =
     species_rank
   ) |>
   ungroup()
-```
 
-The top species were then combined into a single summary for each survey site so that they could be displayed clearly in the interactive map.
+species_info =
+  tibble(
+    species = c(
+      "Sebastes mystinus",
+      "Paralabrax clathratus",
+      "Oxyjulis californica",
+      "Chromis punctipinnis",
+      "Oxylebius pictus",
+      "Bodianus pulcher",
+      "Embiotoca lateralis",
+      "Sebastes atrovirens",
+      "Hypsypops rubicundus",
+      "Halichoeres semicinctus",
+      "Brachyistius frenatus",
+      "Embiotoca jacksoni",
+      "Phanerodon vacca",
+      "Sebastes chrysomelas",
+      "Heterostichus rostratus",
+      "Medialuna californiensis",
+      "Sebastes melanops"
+    ),
+    common_name = c(
+      "Blue rockfish",
+      "Kelp bass",
+      "Señorita",
+      "Blacksmith",
+      "Painted greenling",
+      "California sheephead",
+      "Striped seaperch",
+      "Kelp rockfish",
+      "Garibaldi",
+      "Rock wrasse",
+      "Kelp perch",
+      "Black perch",
+      "Pile perch",
+      "Black-and-yellow rockfish",
+      "Giant kelpfish",
+      "Halfmoon",
+      "Black rockfish"
+    )
+  )|>
+  mutate(
+    image_url = paste0(
+      "data/fish/",
+      str_replace_all(str_to_lower(species), " ", "_"),
+      ".jpg"
+    )
+  )
+```
 
 ```{r, message=FALSE}
 top_species_summary =
   top_species |>
+  left_join(species_info, by = "species") |>
+  mutate(
+    species_card = paste0(
+      "<div style='display:flex;align-items:center;gap:12px;margin:12px 0;'>",
+      "<img src='", image_url,
+      "' alt='", common_name,
+      "' style='width:100px;height:auto;border-radius:5px;'>",
+      "<div><b>", common_name, "</b><br>",
+      "<i>", species, "</i></div></div>"
+    )
+  ) |>
   group_by(
     sanctuary,
     locality,
@@ -128,12 +183,11 @@ top_species_summary =
     decimalLatitude
   ) |>
   summarize(
-    top_species = str_c(species, collapse = ", ")
-  ) |>
+    top_species = str_c(species, collapse = ", "),
+    species_cards = str_c(species_card, collapse = "")
+  ) |> 
   ungroup()
 ```
-
-The species richness and top-species summaries were then added to the site-level survey data to create the final dataset used for mapping.
 
 ```{r}
 site_map_data =
@@ -171,7 +225,9 @@ site_map_data =
   )
 ```
 
-Finally, I created an interactive map showing the NOAA sanctuary boundaries and the PISCO survey sites. Clicking a survey site displays information about survey effort and the fish species recorded at that location.
+## Explore the survey sites
+
+Explore fish recorded at survey sites in Monterey Bay and Channel Islands National Marine Sanctuaries. Click a point to see the species recorded there and the number of surveys conducted.
 
 ```{r}
 pal =
@@ -198,12 +254,23 @@ dive_map =
     fillColor = ~pal(species_richness),
     fillOpacity = 0.8,
     popup = ~paste0(
-      "<b>", site_name, "</b>",
-      "<br>Sanctuary: ", sanctuary,
-      "<br>Survey events: ", n_surveys,
-      "<br>Fish records: ", n_fish_records,
-      "<br>Recorded species: ", species_richness,
-      "<br>Top recorded species: ", top_species
+      "<div style='font-size:14px;line-height:1.5;'>",
+      "<b style='font-size:18px;'>", site_name, "</b><br>",
+      sanctuary, " National Marine Sanctuary",
+      "<p><b>", species_richness,
+      " fish species recorded</b></p>",
+      "<b>Meet some frequently recorded fish</b>",
+      species_cards,
+      "<hr>",
+      "<div style='color:#666;'>",
+      "Based on ", n_surveys, " survey events.<br>",
+      "Species photos are illustrative.",
+      "</div></div>"
+    ),
+    popupOptions = popupOptions(
+      minWidth = 290,
+      maxWidth = 350,
+      maxHeight = 400
     )
   ) |> 
   addLegend(
@@ -216,7 +283,36 @@ dive_map =
 dive_map
 ```
 
+## Reading the map
 
+Point colors show the number of fish species recorded at each site. Click a point to view survey counts, fish records, and frequently recorded species.
 
+Sites with more surveys have more opportunities to record species. Differences in recorded species richness should therefore be interpreted alongside survey effort.
+
+## About the data
+
+The map combines PISCO fish survey records with NOAA sanctuary boundaries. Species richness counts distinct fish species recorded at each site. Fish records refer to rows in the dataset, rather than the number of individual fish.
+
+## Photo credits
+
+Photos illustrate species and were not necessarily taken at the survey locations. Images are shown at reduced sizes with their original proportions retained.
+
+- **Blue rockfish** (*Sebastes mystinus*) — Lonhart/MBNMS. [Sebastes mystinus.jpg](https://commons.wikimedia.org/wiki/File:Sebastes_mystinus.jpg). Public domain.
+- **Kelp bass** (*Paralabrax clathratus*) — Steve Lonhart/MBNMS. [Paralabrax clathratus.jpg](https://commons.wikimedia.org/wiki/File:Paralabrax_clathratus.jpg). Public domain.
+- **Señorita** (*Oxyjulis californica*) — Ed Bierman. [Oxyjulis californica.jpg](https://commons.wikimedia.org/wiki/File:Oxyjulis_californica.jpg). [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- **Blacksmith** (*Chromis punctipinnis*) — Steve Lonhart. [Chromis punctipinnis.jpg](https://commons.wikimedia.org/wiki/File:Chromis_punctipinnis.jpg). Public domain.
+- **Painted greenling** (*Oxylebius pictus*) — Aleph1. [Painted Greenling 2007.jpg](https://commons.wikimedia.org/wiki/File:Painted_Greenling_2007.jpg). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **California sheephead** (*Bodianus pulcher*) — Ed Bierman from CA, usa. [California Sheephead (semicossyphus pulcher) - big male.jpg](https://commons.wikimedia.org/wiki/File:California_Sheephead_(semicossyphus_pulcher)_-_big_male.jpg). [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- **Striped seaperch** (*Embiotoca lateralis*) — Neil McDaniel. [Embiotoca lateralis — Neil McDaniel](https://www.marinespecies.org/aphia.php?p=image&pic=117780&tid=240740). [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Kelp rockfish** (*Sebastes atrovirens*) — Chad King (SIMoN / MBNMS). [Sebastes atrovirens.jpg](https://commons.wikimedia.org/wiki/File:Sebastes_atrovirens.jpg). Public domain.
+- **Garibaldi** (*Hypsypops rubicundus*) — Stan Shebs. [Hypsypops rubicundus adult.jpg](https://commons.wikimedia.org/wiki/File:Hypsypops_rubicundus_adult.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- **Rock wrasse** (*Halichoeres semicinctus*) — Roban Kramer. [Initial Phase Rock Wrasse - Halichoeres semicinctus.jpg](https://commons.wikimedia.org/wiki/File:Initial_Phase_Rock_Wrasse_-_Halichoeres_semicinctus.jpg). [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- **Kelp perch** (*Brachyistius frenatus*) — Steve Lonhart (SIMoN / MBNMS). [Brachyistius frenatus.jpg](https://commons.wikimedia.org/wiki/File:Brachyistius_frenatus.jpg). Public domain.
+- **Black perch** (*Embiotoca jacksoni*) — Roban Kramer. [Black Perch - Embiotoca jacksoni 01.jpg](https://commons.wikimedia.org/wiki/File:Black_Perch_-_Embiotoca_jacksoni_01.jpg). [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- **Pile perch** (*Phanerodon vacca*) — Dr. Dwayne Meadows, NOAA/NMFS/OPR.. [Fish4623 - Flickr - NOAA Photo Library.jpg](https://commons.wikimedia.org/wiki/File:Fish4623_-_Flickr_-_NOAA_Photo_Library.jpg). Public domain.
+- **Black-and-yellow rockfish** (*Sebastes chrysomelas*) — Claire Fackler, NOAA National Marine Sanctuaries. [Black yellow rockfish.jpg](https://commons.wikimedia.org/wiki/File:Black_yellow_rockfish.jpg). Public domain.
+- **Giant kelpfish** (*Heterostichus rostratus*) — Kjaergaard. [Giant kelpfish 1.JPG](https://commons.wikimedia.org/wiki/File:Giant_kelpfish_1.JPG). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- **Halfmoon** (*Medialuna californiensis*) — Chris Teague. [Halfmoon.jpg](https://commons.wikimedia.org/wiki/File:Halfmoon.jpg). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Black rockfish** (*Sebastes melanops*) — Chad King (SIMoN / MBNMS). [Sebastes melanops.jpg](https://commons.wikimedia.org/wiki/File:Sebastes_melanops.jpg). Public domain.
 
 
