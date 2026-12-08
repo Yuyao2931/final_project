@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Which fish did the two sanctuaries share?</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Dive Explorer</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="Spatial_map.html">Spatial Map</a>
+</li>
+<li>
+  <a href="Species_richness.html">Species Richness</a>
+</li>
+<li>
+  <a href="Species_composition.html">Species Composition</a>
+</li>
+<li>
+  <a href="report.html">Report</a>
+</li>
+<li>
+  <a href="https://github.com/Yuyao2931/final_project">
+    <span class="fa fa-github fa-lg"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Which fish did the two sanctuaries
+share?</h1>
+
+</div>
+
+
+<style>
+body {max-width:850px;margin:0 auto;padding:2rem 5%;font:17px/1.6 system-ui,sans-serif;color:#173947}
+h1,h2 {line-height:1.18;color:#103e50;letter-spacing:-.025em}
+h1 {font-size:clamp(2rem,5vw,3rem);margin-bottom:.4rem}
+h2 {margin-top:2rem;border-top:1px solid #c9dedf;padding-top:1.4rem}
+.author {font-weight:400;color:#506a75;margin:.5rem 0 2rem}
+a {color:#00676b} strong {color:#00676b} img {max-width:100%;height:auto}
+table {width:100%;border-collapse:collapse;font-size:.91rem;font-variant-numeric:tabular-nums}
+th,td {padding:.45rem .6rem;border-bottom:1px solid #d8e5e6}
+th {background:#12485a;color:white} tr:nth-child(even) {background:#eff7f6}
+input,select {font:inherit;max-width:100%;padding:.35rem;border:1px solid #839da2;border-radius:4px}
+#tools {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+#inventory {overflow-x:auto} #inventory td:first-child {font-style:italic}
+</style>
+<p>The 2018 surveys recorded <strong>51 fish species</strong> across the
+Monterey Peninsula and Santa Cruz Island sites. <strong>19 were recorded
+in both areas.</strong> Even among those shared species, the fish that
+appeared most often differed sharply between the two locations.</p>
+<div id="how-much-did-the-species-lists-overlap" class="section level2">
+<h2>How much did the species lists overlap?</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Recorded at</th>
+<th align="right">Species</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Monterey Bay only</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">Both sanctuaries</td>
+<td align="right">19</td>
+</tr>
+<tr class="odd">
+<td align="left">Channel Islands only</td>
+<td align="right">13</td>
+</tr>
+</tbody>
+</table>
+<p>Monterey Bay surveys recorded 38 species and Channel Islands surveys
+recorded 32. The <strong>Jaccard similarity</strong> was 37.3%,
+calculated as the number of shared species divided by the number
+recorded in either area. Each species counts once, regardless of how
+often it was recorded.</p>
+<p>Monterey Bay surveys ran from July through September and Channel
+Islands surveys from August through October. Restricting both areas to
+<strong>August and September</strong> gave a similar result. The surveys
+shared 18 of 47 species (38.3%). This comparison aligns the months but
+leaves differences in sites and survey effort.</p>
+</div>
+<div id="which-fish-appeared-most-often" class="section level2">
+<h2>Which fish appeared most often?</h2>
+<p>We counted a species once per survey event, even when the survey
+included multiple records for that species. Each percentage uses
+<strong>all events</strong> in that area as its denominator, including
+events with no retained fish records. Several species can occur in one
+event, so percentages need not sum to 100%.</p>
+<p><img src="Species_composition_files/figure-html/composition-heatmap-1.png" alt="Survey-event percentages for 15 species. Blue rockfish were recorded more often in Monterey Bay and kelp bass more often in the Channel Islands." width="100%" /></p>
+<p><strong>Blue rockfish</strong> (<em>Sebastes mystinus</em>) appeared
+in 60.8% of Monterey Bay events and 3.1% of Channel Islands events.
+<strong>Kelp bass</strong> (<em>Paralabrax clathratus</em>) showed the
+reverse pattern, appearing in 60.3% of Channel Islands events but only
+0.1% of Monterey Bay events. <strong>Señorita</strong> (<em>Oxyjulis
+californica</em>) appeared in 28.1% of Monterey Bay events and 35.1% of
+Channel Islands events.</p>
+<p>Two species among those recorded only in the Channel Islands samples
+were <em>Halichoeres semicinctus</em> and <em>Hypsypops rubicundus</em>.
+Examples recorded only in the Monterey Bay samples included <em>Sebastes
+melanops</em> and <em>Hexagrammos decagrammus</em>.</p>
+</div>
+<div id="did-the-contrast-persist-across-depths" class="section level2">
+<h2>Did the contrast persist across depths?</h2>
+<p>We split events at 10 m to compare two well-sampled depth ranges.
+This exploratory cutoff has no assumed biological significance. Events
+with missing depth contribute to the overall results above and are
+excluded only from this comparison.</p>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="15%" />
+<col width="21%" />
+<col width="19%" />
+<col width="21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="right">Under 10 m</th>
+<th align="right">10 m or deeper</th>
+<th align="right">Missing depth</th>
+<th align="left">Depth recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="right">228</td>
+<td align="right">197</td>
+<td align="right">96</td>
+<td align="left">81.6%</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="right">339</td>
+<td align="right">158</td>
+<td align="right">232</td>
+<td align="left">68.2%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="Species_composition_files/figure-html/composition-depth-1.png" alt="Comparison of the eight leading species by depth. Blue rockfish and kelp bass show the same geographic contrast in each depth range." width="100%" /></p>
+<p>Blue rockfish appeared more frequently in Monterey Bay in both depth
+ranges. In surveys under 10 m, the percentages were 63.7% in Monterey
+Bay and 1.8% in the Channel Islands. At 10 m or deeper, they were 51.9%
+and 5.6%, respectively. The only Monterey Bay event with kelp bass
+lacked depth information, which explains the two zeros for that species
+in the depth plot. Because depth was missing more often in Monterey Bay,
+these comparisons may differ from what we would see with complete depth
+data.</p>
+</div>
+<div id="what-can-a-diver-take-away" class="section level2">
+<h2>What can a diver take away?</h2>
+<p>The two areas shared several fish species, yet their most frequently
+recorded fish differed. The comparisons describe the surveyed kelp
+forest sites in 2018. Survey timing, site selection, missing depth and
+the team’s requirement for a positive measurement can all affect which
+species appear in the data. An unrecorded species may still occur
+locally. Survey percentages do not measure fish abundance or predict the
+chance of seeing a species on a recreational dive.</p>
+</div>
+<div id="data-and-methods" class="section level2">
+<h2>Data and methods</h2>
+<p>We used the team’s cleaned <a
+href="https://doi.org/10.6085/AA/PISCO_kelpforest.1.11">PISCO Kelp
+Forest Community Surveys</a> data (Carr et al., CC BY 4.0), accessed
+through <a
+href="https://portal.obis.org/dataset/730e0918-43bb-496a-8126-f3a5849316fe">OBIS</a>.
+The team checked site coordinates against <a
+href="https://sanctuaries.noaa.gov/library/imast_gis.html">NOAA
+sanctuary boundaries</a>. Common names follow <a
+href="https://caseagrant.ucsd.edu/sites/default/files/SCMPA-21-Final-Report_0_0.pdf#page=59">Reef
+Check California</a>.</p>
+<p>We used species IDs to compare ray-finned fish lists. The 9,813
+retained rows represented 3,859 distinct species–event pairs. Of 1,250
+survey events, 177 had no retained records. Event percentages give each
+survey equal weight and do not account for repeated sampling at the same
+site.</p>
+</div>
+<div id="full-species-list" class="section level2">
+<h2>Full species list</h2>
+<p>Counts show the number of survey events with at least one retained
+record of each species. “Only” refers to the two samples compared
+here.</p>
+<div id="tools">
+<input id="query" type="search" aria-label="Search by species or family" placeholder="Search species or family">
+<select id="group" aria-label="Filter by recorded area"><option value="">All
+species</option><option>Both</option><option>Monterey Bay
+only</option><option>Channel Islands only</option></select>
+<output id="shown" aria-live="polite">
+</output>
+</div>
+<div id="inventory">
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+Species
+</th>
+<th style="text-align:left;">
+Family
+</th>
+<th style="text-align:left;">
+Recorded at
+</th>
+<th style="text-align:right;">
+Monterey Bay
+</th>
+<th style="text-align:right;">
+Channel Islands
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Bodianus pulcher
+</td>
+<td style="text-align:left;">
+Labridae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+218
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Brachyistius frenatus
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+62
+</td>
+<td style="text-align:right;">
+60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Chromis punctipinnis
+</td>
+<td style="text-align:left;">
+Pomacentridae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+241
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Embiotoca jacksoni
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+55
+</td>
+<td style="text-align:right;">
+138
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Embiotoca lateralis
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+170
+</td>
+<td style="text-align:right;">
+19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Girella nigricans
+</td>
+<td style="text-align:left;">
+Kyphosidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+85
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypsurus caryi
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Oxyjulis californica
+</td>
+<td style="text-align:left;">
+Labridae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+205
+</td>
+<td style="text-align:right;">
+183
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Oxylebius pictus
+</td>
+<td style="text-align:left;">
+Hexagrammidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+195
+</td>
+<td style="text-align:right;">
+68
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Paralabrax clathratus
+</td>
+<td style="text-align:left;">
+Serranidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+314
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Phanerodon vacca
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+112
+</td>
+<td style="text-align:right;">
+48
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Rhacochilus toxotes
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+14
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes atrovirens
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+158
+</td>
+<td style="text-align:right;">
+53
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes carnatus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+72
+</td>
+<td style="text-align:right;">
+7
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes caurinus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+19
+</td>
+<td style="text-align:right;">
+4
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes chrysomelas
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+100
+</td>
+<td style="text-align:right;">
+5
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes mystinus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+443
+</td>
+<td style="text-align:right;">
+16
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes rastrelliger
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+3
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes serriceps
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Both
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+15
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Anisotremus davidsonii
+</td>
+<td style="text-align:left;">
+Haemulidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+5
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Balistes polylepis
+</td>
+<td style="text-align:left;">
+Balistidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Caulolatilus princeps
+</td>
+<td style="text-align:left;">
+Malacanthidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+24
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Cheilotrema saturnum
+</td>
+<td style="text-align:left;">
+Sciaenidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Gymnothorax mordax
+</td>
+<td style="text-align:left;">
+Muraenidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+6
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Halichoeres semicinctus
+</td>
+<td style="text-align:left;">
+Labridae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+164
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Heterostichus rostratus
+</td>
+<td style="text-align:left;">
+Clinidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+57
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypsypops rubicundus
+</td>
+<td style="text-align:left;">
+Pomacentridae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+149
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Medialuna californiensis
+</td>
+<td style="text-align:left;">
+Scorpididae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+90
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Scorpaena guttata
+</td>
+<td style="text-align:left;">
+Scorpaenidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes auriculatus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+15
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sphyraena argentea
+</td>
+<td style="text-align:left;">
+Sphyraenidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Trachurus symmetricus
+</td>
+<td style="text-align:left;">
+Carangidae
+</td>
+<td style="text-align:left;">
+Channel Islands only
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Anarrhichthys ocellatus
+</td>
+<td style="text-align:left;">
+Anarhichadidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aulorhynchus flavidus
+</td>
+<td style="text-align:left;">
+Aulorhynchidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Cebidichthys violaceus
+</td>
+<td style="text-align:left;">
+Cebidichthyidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Cryptacanthodes giganteus
+</td>
+<td style="text-align:left;">
+Cryptacanthodidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Cymatogaster aggregata
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hexagrammos decagrammus
+</td>
+<td style="text-align:left;">
+Hexagrammidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+50
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mola mola
+</td>
+<td style="text-align:left;">
+Molidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ophiodon elongatus
+</td>
+<td style="text-align:left;">
+Hexagrammidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+26
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Paralichthys californicus
+</td>
+<td style="text-align:left;">
+Paralichthyidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Phanerodon furcatus
+</td>
+<td style="text-align:left;">
+Embiotocidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sardinops sagax
+</td>
+<td style="text-align:left;">
+Alosidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Scorpaenichthys marmoratus
+</td>
+<td style="text-align:left;">
+Jordaniidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes dallii
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes melanops
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+56
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes miniatus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes nebulosus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes paucispinis
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes pinniger
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sebastes rosaceus
+</td>
+<td style="text-align:left;">
+Sebastidae
+</td>
+<td style="text-align:left;">
+Monterey Bay only
+</td>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<script>
+(function () {
+  const rows = Array.from(document.querySelectorAll("#inventory tbody tr"));
+  const search = document.getElementById("query");
+  const select = document.getElementById("group");
+  function update() {
+    const q = search.value.toLowerCase().trim();
+    let shown = 0;
+    for (const row of rows) {
+      const text = (row.cells[0].textContent + " " + row.cells[1].textContent).toLowerCase();
+      const area = row.cells[2].textContent.trim();
+      row.hidden = !text.includes(q) || (select.value !== "" && area !== select.value);
+      if (!row.hidden) shown++;
+    }
+    document.getElementById("shown").textContent = shown + " of " + rows.length + " species";
+  }
+  search.addEventListener("input", update);
+  select.addEventListener("change", update);
+  update();
+})();
+</script>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+
+---
+title: "Where Should We Dive and What Might We See?"
+---
+
+<style>
+
+h1.title {
+  display: none;
+}
+
+body {
+  background-color: #f2f8fa;
+  color: #163a4d;
+}
+
+.hero {
+  background-image: linear-gradient(
+    rgba(5, 35, 55, 0.35),
+    rgba(5, 35, 55, 0.75)
+  ), url("https://channelislands.noaa.gov/media/img/eelgrass-habitat.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 50px 25px;
+  text-align: center;
+  color: white;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: bold;
+  color: white;
+}
+
+.hero p {
+  font-size: 19px;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.project-card {
+  flex: 1;
+  min-width: 220px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.project-card a {
+  color: #087f8c;
+  font-weight: bold;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
+
+.photo-credit {
+  font-size: 11px;
+  color: #627782;
+  text-align: center;
+}
+
+.dave-character {
+  position: absolute;
+  width: 85px;
+  left: -95px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-title {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 16px;
+}
+
+.hero-title h1 {
+  font-size: clamp(36px, 5vw, 64px) !important;
+  color: white !important;
+}
+
+.home-footer-section {
+  text-align: center;
+  background: #f2f8fa;
+  border-radius: 18px;
+  padding: 40px 25px;
+  margin: 40px 0;
+}
+
+.home-footer-section h2 {
+  color: #083344;
+  margin-bottom: 24px;
+}
+
+.team-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.team-name {
+  background: white;
+  color: #12485a;
+  padding: 12px 22px;
+  border: 1px solid #c9dedf;
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+.team-caption {
+  color: #506a75;
+  font-size: 14px;
+}
+
+.youtube-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #083344;
+  color: white !important;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none !important;
+  transition: 0.3s;
+}
+
+.youtube-btn:hover {
+  background: #087f8c;
+}
+
+.youtube-btn i {
+  color: #ff0033;
+  font-size: 25px;
+}
+
+.youtube-btn.pending {
+  cursor: default;
+  opacity: 0.8;
+}
+
+</style>
+
+
+```{=html}
+<div class="hero">
+
+  <p>P8105 · Columbia University · Fall 2026</p>
+
+    <div class="hero-title">
+    <img src="image/dave.png"
+         class="dave-character"
+         alt="Dave the Diver">
+  
+    <h1>
+      Where Should We Dive<br>
+      and What Might We See?
+    </h1>
+  </div>
+
+  <p>Exploring marine biodiversity beneath California's waters</p>
+
+</div>
+
+<p class="photo-credit">
+  Character artwork:
+  <a href="https://pressmintrocket.oopy.io/dave_the_diver">
+    DAVE THE DIVER © MINTROCKET
+  </a>
+  | Background photograph:
+  <a href="https://channelislands.noaa.gov/photos/">
+    NOAA
+  </a>
+</p>
+```
+
+## Dive Into Our Project
+
+Our group shares an interest in diving and marine life.
+We want to explore which marine sanctuary might provide
+a more interesting diving experience based on the number
+and variety of fish species recorded there.
+
+Our analysis focuses on **Monterey Bay and Channel Islands National Marine Sanctuaries** in California.
+
+```{=html}
+<div class="card-container">
+
+  <div class="project-card">
+    <img src="https://montereybay.noaa.gov/media/img/2025-kelp-forest-blue-rockfish.jpg"
+         alt="Monterey Bay kelp forest">
+    <div class="card-content">
+      <h3>Monterey Bay</h3>
+      <p>National Marine Sanctuary</p>
+      <p class="photo-credit">
+        <a href="https://montereybay.noaa.gov/gallery/photos-and-videos.html">
+          Chad King / NOAA
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="https://channelislands.noaa.gov/media/img/sheephead-kelp-forest.jpg"
+         alt="Channel Islands kelp forest">
+    <div class="card-content">
+      <h3>Channel Islands</h3>
+      <p>National Marine Sanctuary</p>
+      <p class="photo-credit">
+        <a href="https://channelislands.noaa.gov/photos/">
+          Robert Schwemmer / NOAA
+        </a>
+      </p>
+    </div>
+  </div>
+
+</div>
+```
+
+
+<h2>Explore Our Analysis</h2>
+
+```{=html}
+<div class="card-container">
+
+  <div class="project-card">
+    <a href="Spatial_map.html">
+      <img src="https://channelislands.noaa.gov/media/img/diving-anacapa-island.jpg"
+           alt="Diver exploring a kelp forest">
+    </a>
+    <div class="card-content">
+      <h3><a href="Spatial_map.html">Spatial Map</a></h3>
+      <p>Where can we dive?</p>
+      <p class="photo-credit">
+        <a href="https://channelislands.noaa.gov/photos/">
+          Robert Schwemmer / NOAA
+        </a>
+      </p>
+    </div>
+  </div>
+
+   <div class="project-card">
+    <a href="Species_richness.html">
+      <img src="https://channelislands.noaa.gov/media/img/20210324-giant-seabass-1000.jpg"
+           alt="Giant sea bass swimming through kelp">
+    </a>
+    <div class="card-content">
+      <h3><a href="Species_richness.html">Species Richness</a></h3>
+      <p>Which sanctuary has greater recorded fish diversity?</p>
+      <p class="photo-credit">
+        <a href="https://channelislands.noaa.gov/research/ecosystem.html">
+          Robert Schwemmer / NOAA
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <a href="Species_composition.html">
+      <img src="https://montereybay.noaa.gov/media/img/2025-kelp-forest-blue-rockfish.jpg"
+           alt="Rockfish swimming among kelp">
+    </a>
+    <div class="card-content">
+      <h3><a href="Species_composition.html">Species Composition</a></h3>
+      <p>What kinds of fish might we encounter?</p>
+      <p class="photo-credit">
+        <a href="https://montereybay.noaa.gov/gallery/photos-and-videos.html">
+          Chad King / NOAA
+        </a>
+      </p>
+    </div>
+  </div>
+
+</div>
+```
+
+```{=html}
+<section class="home-footer-section">
+
+  <h2>Meet the Team</h2>
+
+  <div class="team-names">
+    <span class="team-name">Xinzhuo Zhu</span>
+    <span class="team-name">Yuyao Jin</span>
+    <span class="team-name">Xueying Jia</span>
+    <span class="team-name">Claire Liu</span>
+    <span class="team-name">Songyao Wang</span>
+  </div>
+
+  <p class="team-caption">
+    Columbia University · P8105 Data Science · Fall 2026
+  </p>
+
+  <hr>
+
+  <h2>Project Screencast</h2>
+
+  <p>
+    Discover our project, analytical approach,
+    and key findings in a short video.
+  </p>
+
+  <span class="youtube-btn pending">
+    <i class="fa-brands fa-youtube"></i>
+    Watch on YouTube
+  </span>
+
+  <p class="team-caption" style="margin-top: 12px;">
+    Coming soon
+  </p>
+
+</section>
+```
