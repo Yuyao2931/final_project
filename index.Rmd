@@ -112,6 +112,67 @@ body {
   color: white !important;
 }
 
+.home-footer-section {
+  text-align: center;
+  background: #f2f8fa;
+  border-radius: 18px;
+  padding: 40px 25px;
+  margin: 40px 0;
+}
+
+.home-footer-section h2 {
+  color: #083344;
+  margin-bottom: 24px;
+}
+
+.team-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.team-name {
+  background: white;
+  color: #12485a;
+  padding: 12px 22px;
+  border: 1px solid #c9dedf;
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+.team-caption {
+  color: #506a75;
+  font-size: 14px;
+}
+
+.youtube-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #083344;
+  color: white !important;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none !important;
+  transition: 0.3s;
+}
+
+.youtube-btn:hover {
+  background: #087f8c;
+}
+
+.youtube-btn i {
+  color: #ff0033;
+  font-size: 25px;
+}
+
+.youtube-btn.pending {
+  cursor: default;
+  opacity: 0.8;
+}
+
 </style>
 
 
@@ -247,3 +308,40 @@ Our analysis focuses on **Monterey Bay and Channel Islands National Marine Sanct
 </div>
 ```
 
+```{=html}
+<section class="home-footer-section">
+
+  <h2>Meet the Team</h2>
+
+  <div class="team-names">
+    <span class="team-name">Xinzhuo Zhu</span>
+    <span class="team-name">Yuyao Jin</span>
+    <span class="team-name">Xueying Jia</span>
+    <span class="team-name">Claire Liu</span>
+    <span class="team-name">Songyao Wang</span>
+  </div>
+
+  <p class="team-caption">
+    Columbia University · P8105 Data Science · Fall 2026
+  </p>
+
+  <hr>
+
+  <h2>Project Screencast</h2>
+
+  <p>
+    Discover our project, analytical approach,
+    and key findings in a short video.
+  </p>
+
+  <span class="youtube-btn pending">
+    <i class="fa-brands fa-youtube"></i>
+    Watch on YouTube
+  </span>
+
+  <p class="team-caption" style="margin-top: 12px;">
+    Coming soon
+  </p>
+
+</section>
+```
