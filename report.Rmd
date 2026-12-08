@@ -1,0 +1,62 @@
+---
+title: "Below the Surface: Final Project Report"
+subtitle: "Where Should We Dive and What Might We See?"
+author: "P8105 Group 4"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    code_folding: hide
+    theme: flatly
+---
+
+## Executive Summary
+
+## 1. Motivation
+
+## 2. Related Work
+
+## 3. Research Questions
+
+### Initial Questions
+
+### Evolution of Our Research Questions
+
+## 4. Data Collection and Cleaning
+
+### Data Sources
+
+### Data Cleaning and Integration
+
+### Final Dataset Overview
+
+## 5. Exploratory Analysis
+
+### 5.1 Spatial Distribution
+
+### 5.2 Recorded Species Richness
+
+### 5.3 Species Composition
+
+### 5.4 Depth Distribution
+
+## 6. Additional Analysis
+
+### Survey Effort and Rarefaction
+
+### Sensitivity Analysis
+
+## 7. Discussion
+
+### Key Findings
+
+### Implications for Recreational Diving
+
+### Limitations
+
+## 8. Conclusion
+
+## 9. References
+
+## 10. Team Contributions

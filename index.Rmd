@@ -82,9 +82,17 @@ body {
 }
 
 .dave-character {
+  position: absolute;
   width: 85px;
-  display: block;
-  margin: 0 auto 15px;
+  left: -95px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-title {
+  position: relative;
+  display: inline-block;
+  text-align: center;
 }
 
 .hero h1 {
@@ -107,14 +115,16 @@ body {
 
   <p>P8105 · Columbia University · Fall 2026</p>
 
-  <img src="image/dave.png"
-       class="dave-character"
-       alt="Dave the Diver">
+    <div class="hero-title">
+    <img src="image/dave.png"
+         class="dave-character"
+         alt="Dave the Diver">
   
-  <h1>
-    Where Should We Dive<br>
-    and What Might We See?
-  </h1>
+    <h1>
+      Where Should We Dive<br>
+      and What Might We See?
+    </h1>
+  </div>
 
   <p>Exploring marine biodiversity beneath California's waters</p>
 

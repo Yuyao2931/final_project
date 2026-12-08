@@ -1,6 +1,5 @@
 ---
 title: "Which fish did the two sanctuaries share?"
-author: "Songyao Wang (sw4154)"
 output: html_document
 ---
 
