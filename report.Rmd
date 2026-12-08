@@ -13,50 +13,274 @@ output:
 
 ## Executive Summary
 
-## 1. Motivation
+## 1. Motivation and Background
 
-## 2. Related Work
+Marine sanctuaries protect diverse marine ecosystems and provide opportunities for recreational diving. Motivated by our interest in diving and marine life, we aim to compare fish species richness, composition, and spatial distribution between Monterey Bay and Channel Islands National Marine Sanctuaries. We also consider differences in sampling effort to better understand whether observed differences reflect biodiversity or survey coverage.
 
-## 3. Research Questions
+Existing marine biodiversity monitoring programs, such as PISCO, provide valuable data on fish communities along the California coast. Our project builds on these efforts by comparing recorded fish diversity and species composition between two marine sanctuaries while considering differences in sampling effort.
+
+## 2. Research Questions
 
 ### Initial Questions
 
+Our original proposal aimed to explore fish diversity across marine sanctuaries, including differences in species richness, geographic distribution, season, depth, and environmental conditions.
+
 ### Evolution of Our Research Questions
 
-## 4. Data Collection and Cleaning
+Based on data availability and the scope of our project, we focused on Monterey Bay and Channel Islands National Marine Sanctuaries and addressed the following questions:
+
+- How are fish observations geographically distributed across the two marine sanctuaries?
+
+- Which sanctuary has greater recorded fish species richness?
+
+- How does adjusting for differences in sampling effort affect the comparison of species richness?
+
+- How do fish species composition and depth distributions differ between the two sanctuaries?
+
+Through these questions, we aim to provide diving enthusiasts with a better understanding of potential diving locations and the marine species they might encounter.
+
+## 3. Data Collection and Cleaning
 
 ### Data Sources
 
+Our analysis uses two primary data sources:
+
+- [NOAA National Marine Sanctuary GIS Data](https://sanctuaries.noaa.gov/library/imast_gis.html): Provides geographic boundaries for Monterey Bay and Channel Islands National Marine Sanctuaries.
+- [Ocean Biodiversity Information System (OBIS)](https://portal.obis.org/data/access/): Provides marine species occurrence records. We focused on fish observations from the 2018 PISCO surveys.
+
+We combined geographic information with fish occurrence records to examine species richness, composition, and spatial distribution within the two sanctuaries.
+
 ### Data Cleaning and Integration
+
+The analysis focused on recorded ray-finned fish species in Monterey Bay and Channel Islands National Marine Sanctuaries in 2018.
+
+We checked the cleaned datasets for duplicate identifiers, missing species and survey event IDs, and consistency between fish records and survey events. We also verified that sanctuary assignments, survey months, and retained fish record counts were consistent across datasets.
+
+Survey events without retained fish records were preserved to account for differences in sampling effort.
+
+The cleaned data were organized into three files:
+
+- `fish_records.csv`: Individual fish occurrence records.
+- `survey_events.csv`: Survey event information and sampling effort.
+- `sanctuary_boundaries.geojson`: Geographic boundaries of the two sanctuaries.
 
 ### Final Dataset Overview
 
-## 5. Exploratory Analysis
+The final cleaned dataset contains 9,813 retained fish records and 1,250 survey events across the two marine sanctuaries.
 
-### 5.1 Spatial Distribution
+```{r, echo=FALSE, message=FALSE}
+library(tidyverse)
 
-### 5.2 Recorded Species Richness
+fish_records =
+  read_csv("data/fish_records.csv", show_col_types = FALSE)
 
-### 5.3 Species Composition
+survey_events =
+  read_csv("data/survey_events.csv", show_col_types = FALSE)
+```
 
-### 5.4 Depth Distribution
+```{r, echo=FALSE, message=FALSE}
+dataset_summary =
+  fish_records |>
+  group_by(sanctuary) |>
+  summarize(
+    fish_records = n(),
+    recorded_species = n_distinct(speciesid)
+  ) |>
+  left_join(
+    survey_events |>
+      group_by(sanctuary) |>
+      summarize(
+        survey_events = n_distinct(eventID),
+        surveyed_locations = n_distinct(
+          decimalLongitude, decimalLatitude
+        ),
+        survey_period = str_c(
+          month.name[min(month)],
+          month.name[max(month)],
+          sep = "–"
+        )
+      ),
+    by = "sanctuary"
+  )
+```
 
-## 6. Additional Analysis
+```{r, echo=FALSE, message=FALSE}
+dataset_summary |>
+  knitr::kable(
+    col.names = c(
+      "Sanctuary",
+      "Retained Fish Records",
+      "Recorded Species",
+      "Survey Events",
+      "Survey Locations",
+      "Survey Period"
+    ),
+    caption = "Summary of the Cleaned 2018 Survey Data"
+  )
+```
 
-### Survey Effort and Rarefaction
+The two sanctuaries differ in both sampling effort and temporal coverage. These differences were considered in subsequent analyses to make the comparison of recorded species richness more meaningful.
 
-### Sensitivity Analysis
+## 4. Exploratory Analysis
 
-## 7. Discussion
+### 4.1 Spatial Distribution
+
+We created an interactive map using `leaflet` to visualize survey locations within Monterey Bay and Channel Islands National Marine Sanctuaries. Using the geographic coordinates of each survey site, we summarized the number of survey events, retained fish records, distinct fish species, and most frequently recorded species.
+
+The map allows users to explore individual survey locations and compare recorded fish diversity across sites. This provides a geographic overview of potential diving locations and the fish species that have been observed there.
+
+[Explore the interactive spatial map](Spatial_map.html).
+
+### 4.2 Recorded Species Richness
+
+Species richness was defined as the number of distinct fish species recorded within each sanctuary. Across all available survey months in 2018, Monterey Bay recorded 38 species, while Channel Islands recorded 32 species.
+
+![](Species_richness_files/figure-gfm/shared-plot-1.png)
+![](Species_richness_files/figure-gfm/event-level-plot-1.png)
+
+However, Monterey Bay had more survey events and a different sampling period. When restricting the comparison to August and September, the number of recorded species decreased to 33 in Monterey Bay and remained at 32 in Channel Islands.
+
+Interestingly, Channel Islands had higher average species richness per survey event (3.84 species) compared with Monterey Bay (2.29 species) during the shared months. These findings suggest that cumulative species richness alone may not accurately represent the diversity encountered during an individual survey.
+
+[Explore the full species richness analysis](Species_richness.html).
+
+### 4.3 Species Composition
+
+Across the two sanctuaries, a total of 51 distinct fish species were recorded, including 19 shared species, 19 recorded only in Monterey Bay, and 13 recorded only in Channel Islands. The Jaccard similarity was 37.3%, indicating differences in recorded species composition between the two locations.
+
+![](Species_composition_files/figure-html/composition-heatmap-1.png)
+
+We also compared the percentage of survey events in which each species was recorded. Blue rockfish (*Sebastes mystinus*) appeared in 60.8% of Monterey Bay surveys but only 3.1% of Channel Islands surveys. In contrast, kelp bass (*Paralabrax clathratus*) appeared in 60.3% of Channel Islands surveys and only 0.1% of Monterey Bay surveys.
+
+These findings suggest that although the two sanctuaries share some fish species, their recorded fish communities differ considerably.
+
+[Explore the full species composition analysis](Species_composition.html).
+
+### 4.4 Depth Distribution
+
+To explore whether differences in species composition persisted across depths, we divided survey events into two depth categories: under 10 meters and 10 meters or deeper.
+
+![](Species_composition_files/figure-html/composition-depth-1.png)
+
+Blue rockfish were more frequently recorded in Monterey Bay in both depth categories. In surveys under 10 meters, blue rockfish appeared in 63.7% of Monterey Bay events compared with 1.8% of Channel Islands events. At depths of 10 meters or deeper, the corresponding percentages were 51.9% and 5.6%.
+
+However, depth information was available for only 68.2% of Monterey Bay survey events and 81.6% of Channel Islands survey events. Therefore, differences in missing depth information should be considered when interpreting these results.
+
+[Explore the full species composition analysis](Species_composition.html).
+
+## 5. Additional Analysis
+
+### 5.1 Event-Based Rarefaction
+
+To account for differences in sampling effort, we performed event-based rarefaction following the approach described by [Gotelli and Colwell (2001)](https://doi.org/10.1046/j.1461-0248.2001.00230.x). This method estimates the expected number of recorded species when an equal number of survey events is selected from each sanctuary.
+
+We restricted the analysis to August and September 2018 and included all survey events, including those without retained fish records.
+
+When standardizing sampling effort to 494 survey events per sanctuary, the expected species richness was 32.59 in Monterey Bay and 32.00 in Channel Islands. The relatively small difference suggests that the original richness comparison was influenced by unequal sampling effort and temporal coverage.
+
+![](Species_richness_files/figure-html/rarefaction-plot-1.png)
+
+### 5.2 Month-Stratified Sensitivity Analysis
+
+Although event-based rarefaction standardizes the total number of survey events, the distribution of events across months may still differ between the two sanctuaries.
+
+To further address this issue, we matched the number of survey events within each month using the smaller available monthly sample size. This resulted in 207 events in August and 175 events in September, for a total of 382 matched survey events per sanctuary.
+
+After standardizing both sampling effort and monthly coverage, the expected species richness was 31.38 in Monterey Bay and 31.28 in Channel Islands, resulting in a difference of approximately 0.10 species.
+
+### 5.3 Comparison of Analytical Approaches
+
+Comparing the four analytical approaches shows that the difference in recorded species richness becomes smaller when differences in survey coverage are considered.
+
+![](Species_richness_files/figure-html/sensitivity-plot-1.png)
+
+Although Monterey Bay initially recorded six more species than Channel Islands, the difference was reduced to approximately 0.10 species after matching survey effort within each month. These results highlight the importance of accounting for sampling effort and temporal coverage when comparing recorded marine biodiversity.
+
+However, these analyses do not establish that the two sanctuaries have equivalent underlying biodiversity, as other factors such as habitat, depth, and survey conditions were not standardized.
+
+## 6. Discussion
 
 ### Key Findings
 
+Our analysis revealed several differences in recorded fish diversity between Monterey Bay and Channel Islands National Marine Sanctuaries.
+
+Although Monterey Bay had higher overall recorded species richness, the difference became considerably smaller after accounting for sampling effort and temporal coverage. Meanwhile, Channel Islands had higher average recorded species richness per survey event.
+
+The species composition analysis also revealed distinct patterns between the two sanctuaries. Only 19 of the 51 recorded species were shared, and commonly recorded species differed between locations. These geographic differences persisted across the two depth categories examined for species such as blue rockfish.
+
+Overall, our findings suggest that species composition may be more informative than cumulative species richness alone when comparing the two sanctuaries.
+
 ### Implications for Recreational Diving
+
+From a recreational diving perspective, both sanctuaries offer opportunities to explore different fish communities. Divers interested in blue rockfish may find Monterey Bay particularly interesting, while those interested in kelp bass may prefer Channel Islands based on the observed survey patterns.
+
+Although Channel Islands had higher average recorded species richness per survey event, our results do not identify one sanctuary as a definitively better diving destination. The choice may depend on the species divers are interested in, their preferred diving depth, and local diving conditions.
+
+Our interactive spatial map and species inventory provide additional resources for exploring these differences.
 
 ### Limitations
 
-## 8. Conclusion
+Several limitations should be considered when interpreting our findings.
 
-## 9. References
+- **Limited temporal coverage:** The dataset includes surveys conducted in 2018 only, preventing us from examining long-term trends or recurring seasonal patterns.
+- **Limited geographic coverage:** Survey locations represent selected kelp forest sites rather than the entire area of each marine sanctuary.
+- **Unequal sampling effort:** Although rarefaction and sensitivity analyses standardized survey event counts, differences in habitat, survey duration, and sampling conditions were not fully addressed.
+- **Missing depth information:** Depth measurements were unavailable for some survey events, particularly in Monterey Bay, which may affect depth-specific comparisons.
+- **Record retention:** The filtering criteria used during data preparation may influence which species are represented in the final dataset.
+- **Interpretation of occurrence records:** Recorded species and survey-event frequencies do not directly measure fish abundance or predict the probability of encountering a species during a recreational dive.
 
-## 10. Team Contributions
+Future analyses could incorporate additional years of survey data, broader geographic coverage, and environmental variables such as water temperature to provide a more comprehensive comparison.
+
+## 7. Conclusion
+
+Our project explored the spatial distribution, species richness, and species composition of recorded fish in Monterey Bay and Channel Islands National Marine Sanctuaries using 2018 marine survey data.
+
+Although Monterey Bay initially exhibited higher recorded species richness, the difference became minimal after accounting for survey effort and temporal coverage. However, the two sanctuaries exhibited distinct species compositions, offering different potential experiences for diving enthusiasts.
+
+Rather than identifying a single best diving destination, our findings highlight the unique characteristics of each sanctuary. Through interactive maps, statistical analyses, and data visualizations, our website provides a resource for exploring recorded marine biodiversity and making more informed decisions about potential diving locations.
+
+Future research incorporating additional survey years, environmental variables, and broader geographic coverage could provide a more comprehensive understanding of marine biodiversity across different sanctuaries.
+
+## 8. References
+
+1. National Oceanic and Atmospheric Administration (NOAA). [National Marine Sanctuary GIS Data](https://sanctuaries.noaa.gov/library/imast_gis.html).
+
+2. Ocean Biodiversity Information System (OBIS). [PISCO Kelp Forest Community Surveys Dataset](https://portal.obis.org/dataset/730e0918-43bb-496a-8126-f3a5849316fe).
+
+3. Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO). [PISCO Kelp Forest Community Surveys](https://doi.org/10.6085/AA/PISCO_kelpforest.1.11).
+
+4. Gotelli, N. J., & Colwell, R. K. (2001). Quantifying biodiversity: Procedures and pitfalls in the measurement and comparison of species richness. *Ecology Letters, 4*(4), 379–391. [https://doi.org/10.1046/j.1461-0248.2001.00230.x](https://doi.org/10.1046/j.1461-0248.2001.00230.x).
+
+5. Reef Check California. [Species Identification Reference](https://caseagrant.ucsd.edu/sites/default/files/SCMPA-21-Final-Report_0_0.pdf#page=59).
+
+## 9. Team Contributions
+
+```{r team-contributions, echo=FALSE}
+team_contributions =
+  tibble(
+    name = c(
+      "Xinzhuo Zhu",
+      "Yuyao Jin",
+      "Xueying Jia",
+      "Claire Liu",
+      "Songyao Wang"
+    ),
+    uni = c(
+      "cz2922", "yj2931", "xj2357", "jl7322", "sw4154"
+    ),
+    contribution = c(
+      "Species richness analysis, rarefaction, and sensitivity analysis",
+      "Website design and development, analysis integration, and final report preparation",
+      "Data collection, cleaning, and preparation of shared datasets",
+      "Spatial analysis and interactive map development",
+      "Species composition, species overlap, and depth analysis"
+    )
+  )
+
+team_contributions |>
+  knitr::kable(
+    col.names = c("Team Member", "UNI", "Contributions"),
+    align = c("l", "c", "l")
+  )
+```
+

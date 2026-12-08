@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="P8105 Group 4" />
+
+
+<title>Below the Surface: Final Project Report</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Dive Explorer</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="Spatial_map.html">Spatial Map</a>
+</li>
+<li>
+  <a href="Species_richness.html">Species Richness</a>
+</li>
+<li>
+  <a href="Species_composition.html">Species Composition</a>
+</li>
+<li>
+  <a href="report.html">Report</a>
+</li>
+<li>
+  <a href="https://github.com/Yuyao2931/final_project">
+    <span class="fa fa-github fa-lg"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Below the Surface: Final Project
+Report</h1>
+<h3 class="subtitle">Where Should We Dive and What Might We See?</h3>
+<h4 class="author">P8105 Group 4</h4>
+
+</div>
+
+
+<div id="executive-summary" class="section level2">
+<h2>Executive Summary</h2>
+</div>
+<div id="motivation-and-background" class="section level2">
+<h2>1. Motivation and Background</h2>
+<p>Marine sanctuaries protect diverse marine ecosystems and provide
+opportunities for recreational diving. Motivated by our interest in
+diving and marine life, we aim to compare fish species richness,
+composition, and spatial distribution between Monterey Bay and Channel
+Islands National Marine Sanctuaries. We also consider differences in
+sampling effort to better understand whether observed differences
+reflect biodiversity or survey coverage.</p>
+<p>Existing marine biodiversity monitoring programs, such as PISCO,
+provide valuable data on fish communities along the California coast.
+Our project builds on these efforts by comparing recorded fish diversity
+and species composition between two marine sanctuaries while considering
+differences in sampling effort.</p>
+</div>
+<div id="research-questions" class="section level2">
+<h2>2. Research Questions</h2>
+<div id="initial-questions" class="section level3">
+<h3>Initial Questions</h3>
+<p>Our original proposal aimed to explore fish diversity across marine
+sanctuaries, including differences in species richness, geographic
+distribution, season, depth, and environmental conditions.</p>
+</div>
+<div id="evolution-of-our-research-questions" class="section level3">
+<h3>Evolution of Our Research Questions</h3>
+<p>Based on data availability and the scope of our project, we focused
+on Monterey Bay and Channel Islands National Marine Sanctuaries and
+addressed the following questions:</p>
+<ul>
+<li><p>How are fish observations geographically distributed across the
+two marine sanctuaries?</p></li>
+<li><p>Which sanctuary has greater recorded fish species
+richness?</p></li>
+<li><p>How does adjusting for differences in sampling effort affect the
+comparison of species richness?</p></li>
+<li><p>How do fish species composition and depth distributions differ
+between the two sanctuaries?</p></li>
+</ul>
+<p>Through these questions, we aim to provide diving enthusiasts with a
+better understanding of potential diving locations and the marine
+species they might encounter.</p>
+</div>
+</div>
+<div id="data-collection-and-cleaning" class="section level2">
+<h2>3. Data Collection and Cleaning</h2>
+<div id="data-sources" class="section level3">
+<h3>Data Sources</h3>
+<p>Our analysis uses two primary data sources:</p>
+<ul>
+<li><a href="https://sanctuaries.noaa.gov/library/imast_gis.html">NOAA
+National Marine Sanctuary GIS Data</a>: Provides geographic boundaries
+for Monterey Bay and Channel Islands National Marine Sanctuaries.</li>
+<li><a href="https://portal.obis.org/data/access/">Ocean Biodiversity
+Information System (OBIS)</a>: Provides marine species occurrence
+records. We focused on fish observations from the 2018 PISCO
+surveys.</li>
+</ul>
+<p>We combined geographic information with fish occurrence records to
+examine species richness, composition, and spatial distribution within
+the two sanctuaries.</p>
+</div>
+<div id="data-cleaning-and-integration" class="section level3">
+<h3>Data Cleaning and Integration</h3>
+<p>The analysis focused on recorded ray-finned fish species in Monterey
+Bay and Channel Islands National Marine Sanctuaries in 2018.</p>
+<p>We checked the cleaned datasets for duplicate identifiers, missing
+species and survey event IDs, and consistency between fish records and
+survey events. We also verified that sanctuary assignments, survey
+months, and retained fish record counts were consistent across
+datasets.</p>
+<p>Survey events without retained fish records were preserved to account
+for differences in sampling effort.</p>
+<p>The cleaned data were organized into three files:</p>
+<ul>
+<li><code>fish_records.csv</code>: Individual fish occurrence
+records.</li>
+<li><code>survey_events.csv</code>: Survey event information and
+sampling effort.</li>
+<li><code>sanctuary_boundaries.geojson</code>: Geographic boundaries of
+the two sanctuaries.</li>
+</ul>
+</div>
+<div id="final-dataset-overview" class="section level3">
+<h3>Final Dataset Overview</h3>
+<p>The final cleaned dataset contains 9,813 retained fish records and
+1,250 survey events across the two marine sanctuaries.</p>
+<table>
+<caption>Summary of the Cleaned 2018 Survey Data</caption>
+<colgroup>
+<col width="15%" />
+<col width="21%" />
+<col width="16%" />
+<col width="13%" />
+<col width="16%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="right">Retained Fish Records</th>
+<th align="right">Recorded Species</th>
+<th align="right">Survey Events</th>
+<th align="right">Survey Locations</th>
+<th align="left">Survey Period</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="right">5125</td>
+<td align="right">32</td>
+<td align="right">521</td>
+<td align="right">24</td>
+<td align="left">August–October</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="right">4688</td>
+<td align="right">38</td>
+<td align="right">729</td>
+<td align="right">26</td>
+<td align="left">July–September</td>
+</tr>
+</tbody>
+</table>
+<p>The two sanctuaries differ in both sampling effort and temporal
+coverage. These differences were considered in subsequent analyses to
+make the comparison of recorded species richness more meaningful.</p>
+</div>
+</div>
+<div id="exploratory-analysis" class="section level2">
+<h2>4. Exploratory Analysis</h2>
+<div id="spatial-distribution" class="section level3">
+<h3>4.1 Spatial Distribution</h3>
+<p>We created an interactive map using <code>leaflet</code> to visualize
+survey locations within Monterey Bay and Channel Islands National Marine
+Sanctuaries. Using the geographic coordinates of each survey site, we
+summarized the number of survey events, retained fish records, distinct
+fish species, and most frequently recorded species.</p>
+<p>The map allows users to explore individual survey locations and
+compare recorded fish diversity across sites. This provides a geographic
+overview of potential diving locations and the fish species that have
+been observed there.</p>
+<p><a href="Spatial_map.html">Explore the interactive spatial
+map</a>.</p>
+</div>
+<div id="recorded-species-richness" class="section level3">
+<h3>4.2 Recorded Species Richness</h3>
+<p>Species richness was defined as the number of distinct fish species
+recorded within each sanctuary. Across all available survey months in
+2018, Monterey Bay recorded 38 species, while Channel Islands recorded
+32 species.</p>
+<p><img src="Species_richness_files/figure-gfm/shared-plot-1.png" />
+<img
+src="Species_richness_files/figure-gfm/event-level-plot-1.png" /></p>
+<p>However, Monterey Bay had more survey events and a different sampling
+period. When restricting the comparison to August and September, the
+number of recorded species decreased to 33 in Monterey Bay and remained
+at 32 in Channel Islands.</p>
+<p>Interestingly, Channel Islands had higher average species richness
+per survey event (3.84 species) compared with Monterey Bay (2.29
+species) during the shared months. These findings suggest that
+cumulative species richness alone may not accurately represent the
+diversity encountered during an individual survey.</p>
+<p><a href="Species_richness.html">Explore the full species richness
+analysis</a>.</p>
+</div>
+<div id="species-composition" class="section level3">
+<h3>4.3 Species Composition</h3>
+<p>Across the two sanctuaries, a total of 51 distinct fish species were
+recorded, including 19 shared species, 19 recorded only in Monterey Bay,
+and 13 recorded only in Channel Islands. The Jaccard similarity was
+37.3%, indicating differences in recorded species composition between
+the two locations.</p>
+<p><img
+src="Species_composition_files/figure-html/composition-heatmap-1.png" /></p>
+<p>We also compared the percentage of survey events in which each
+species was recorded. Blue rockfish (<em>Sebastes mystinus</em>)
+appeared in 60.8% of Monterey Bay surveys but only 3.1% of Channel
+Islands surveys. In contrast, kelp bass (<em>Paralabrax clathratus</em>)
+appeared in 60.3% of Channel Islands surveys and only 0.1% of Monterey
+Bay surveys.</p>
+<p>These findings suggest that although the two sanctuaries share some
+fish species, their recorded fish communities differ considerably.</p>
+<p><a href="Species_composition.html">Explore the full species
+composition analysis</a>.</p>
+</div>
+<div id="depth-distribution" class="section level3">
+<h3>4.4 Depth Distribution</h3>
+<p>To explore whether differences in species composition persisted
+across depths, we divided survey events into two depth categories: under
+10 meters and 10 meters or deeper.</p>
+<p><img
+src="Species_composition_files/figure-html/composition-depth-1.png" /></p>
+<p>Blue rockfish were more frequently recorded in Monterey Bay in both
+depth categories. In surveys under 10 meters, blue rockfish appeared in
+63.7% of Monterey Bay events compared with 1.8% of Channel Islands
+events. At depths of 10 meters or deeper, the corresponding percentages
+were 51.9% and 5.6%.</p>
+<p>However, depth information was available for only 68.2% of Monterey
+Bay survey events and 81.6% of Channel Islands survey events. Therefore,
+differences in missing depth information should be considered when
+interpreting these results.</p>
+<p><a href="Species_composition.html">Explore the full species
+composition analysis</a>.</p>
+</div>
+</div>
+<div id="additional-analysis" class="section level2">
+<h2>5. Additional Analysis</h2>
+<div id="event-based-rarefaction" class="section level3">
+<h3>5.1 Event-Based Rarefaction</h3>
+<p>To account for differences in sampling effort, we performed
+event-based rarefaction following the approach described by <a
+href="https://doi.org/10.1046/j.1461-0248.2001.00230.x">Gotelli and
+Colwell (2001)</a>. This method estimates the expected number of
+recorded species when an equal number of survey events is selected from
+each sanctuary.</p>
+<p>We restricted the analysis to August and September 2018 and included
+all survey events, including those without retained fish records.</p>
+<p>When standardizing sampling effort to 494 survey events per
+sanctuary, the expected species richness was 32.59 in Monterey Bay and
+32.00 in Channel Islands. The relatively small difference suggests that
+the original richness comparison was influenced by unequal sampling
+effort and temporal coverage.</p>
+<p><img
+src="Species_richness_files/figure-html/rarefaction-plot-1.png" /></p>
+</div>
+<div id="month-stratified-sensitivity-analysis" class="section level3">
+<h3>5.2 Month-Stratified Sensitivity Analysis</h3>
+<p>Although event-based rarefaction standardizes the total number of
+survey events, the distribution of events across months may still differ
+between the two sanctuaries.</p>
+<p>To further address this issue, we matched the number of survey events
+within each month using the smaller available monthly sample size. This
+resulted in 207 events in August and 175 events in September, for a
+total of 382 matched survey events per sanctuary.</p>
+<p>After standardizing both sampling effort and monthly coverage, the
+expected species richness was 31.38 in Monterey Bay and 31.28 in Channel
+Islands, resulting in a difference of approximately 0.10 species.</p>
+</div>
+<div id="comparison-of-analytical-approaches" class="section level3">
+<h3>5.3 Comparison of Analytical Approaches</h3>
+<p>Comparing the four analytical approaches shows that the difference in
+recorded species richness becomes smaller when differences in survey
+coverage are considered.</p>
+<p><img
+src="Species_richness_files/figure-html/sensitivity-plot-1.png" /></p>
+<p>Although Monterey Bay initially recorded six more species than
+Channel Islands, the difference was reduced to approximately 0.10
+species after matching survey effort within each month. These results
+highlight the importance of accounting for sampling effort and temporal
+coverage when comparing recorded marine biodiversity.</p>
+<p>However, these analyses do not establish that the two sanctuaries
+have equivalent underlying biodiversity, as other factors such as
+habitat, depth, and survey conditions were not standardized.</p>
+</div>
+</div>
+<div id="discussion" class="section level2">
+<h2>6. Discussion</h2>
+<div id="key-findings" class="section level3">
+<h3>Key Findings</h3>
+<p>Our analysis revealed several differences in recorded fish diversity
+between Monterey Bay and Channel Islands National Marine
+Sanctuaries.</p>
+<p>Although Monterey Bay had higher overall recorded species richness,
+the difference became considerably smaller after accounting for sampling
+effort and temporal coverage. Meanwhile, Channel Islands had higher
+average recorded species richness per survey event.</p>
+<p>The species composition analysis also revealed distinct patterns
+between the two sanctuaries. Only 19 of the 51 recorded species were
+shared, and commonly recorded species differed between locations. These
+geographic differences persisted across the two depth categories
+examined for species such as blue rockfish.</p>
+<p>Overall, our findings suggest that species composition may be more
+informative than cumulative species richness alone when comparing the
+two sanctuaries.</p>
+</div>
+<div id="implications-for-recreational-diving" class="section level3">
+<h3>Implications for Recreational Diving</h3>
+<p>From a recreational diving perspective, both sanctuaries offer
+opportunities to explore different fish communities. Divers interested
+in blue rockfish may find Monterey Bay particularly interesting, while
+those interested in kelp bass may prefer Channel Islands based on the
+observed survey patterns.</p>
+<p>Although Channel Islands had higher average recorded species richness
+per survey event, our results do not identify one sanctuary as a
+definitively better diving destination. The choice may depend on the
+species divers are interested in, their preferred diving depth, and
+local diving conditions.</p>
+<p>Our interactive spatial map and species inventory provide additional
+resources for exploring these differences.</p>
+</div>
+<div id="limitations" class="section level3">
+<h3>Limitations</h3>
+<p>Several limitations should be considered when interpreting our
+findings.</p>
+<ul>
+<li><strong>Limited temporal coverage:</strong> The dataset includes
+surveys conducted in 2018 only, preventing us from examining long-term
+trends or recurring seasonal patterns.</li>
+<li><strong>Limited geographic coverage:</strong> Survey locations
+represent selected kelp forest sites rather than the entire area of each
+marine sanctuary.</li>
+<li><strong>Unequal sampling effort:</strong> Although rarefaction and
+sensitivity analyses standardized survey event counts, differences in
+habitat, survey duration, and sampling conditions were not fully
+addressed.</li>
+<li><strong>Missing depth information:</strong> Depth measurements were
+unavailable for some survey events, particularly in Monterey Bay, which
+may affect depth-specific comparisons.</li>
+<li><strong>Record retention:</strong> The filtering criteria used
+during data preparation may influence which species are represented in
+the final dataset.</li>
+<li><strong>Interpretation of occurrence records:</strong> Recorded
+species and survey-event frequencies do not directly measure fish
+abundance or predict the probability of encountering a species during a
+recreational dive.</li>
+</ul>
+<p>Future analyses could incorporate additional years of survey data,
+broader geographic coverage, and environmental variables such as water
+temperature to provide a more comprehensive comparison.</p>
+</div>
+</div>
+<div id="conclusion" class="section level2">
+<h2>7. Conclusion</h2>
+<p>Our project explored the spatial distribution, species richness, and
+species composition of recorded fish in Monterey Bay and Channel Islands
+National Marine Sanctuaries using 2018 marine survey data.</p>
+<p>Although Monterey Bay initially exhibited higher recorded species
+richness, the difference became minimal after accounting for survey
+effort and temporal coverage. However, the two sanctuaries exhibited
+distinct species compositions, offering different potential experiences
+for diving enthusiasts.</p>
+<p>Rather than identifying a single best diving destination, our
+findings highlight the unique characteristics of each sanctuary. Through
+interactive maps, statistical analyses, and data visualizations, our
+website provides a resource for exploring recorded marine biodiversity
+and making more informed decisions about potential diving locations.</p>
+<p>Future research incorporating additional survey years, environmental
+variables, and broader geographic coverage could provide a more
+comprehensive understanding of marine biodiversity across different
+sanctuaries.</p>
+</div>
+<div id="references" class="section level2">
+<h2>8. References</h2>
+<ol style="list-style-type: decimal">
+<li><p>National Oceanic and Atmospheric Administration (NOAA). <a
+href="https://sanctuaries.noaa.gov/library/imast_gis.html">National
+Marine Sanctuary GIS Data</a>.</p></li>
+<li><p>Ocean Biodiversity Information System (OBIS). <a
+href="https://portal.obis.org/dataset/730e0918-43bb-496a-8126-f3a5849316fe">PISCO
+Kelp Forest Community Surveys Dataset</a>.</p></li>
+<li><p>Partnership for Interdisciplinary Studies of Coastal Oceans
+(PISCO). <a
+href="https://doi.org/10.6085/AA/PISCO_kelpforest.1.11">PISCO Kelp
+Forest Community Surveys</a>.</p></li>
+<li><p>Gotelli, N. J., &amp; Colwell, R. K. (2001). Quantifying
+biodiversity: Procedures and pitfalls in the measurement and comparison
+of species richness. <em>Ecology Letters, 4</em>(4), 379–391. <a
+href="https://doi.org/10.1046/j.1461-0248.2001.00230.x">https://doi.org/10.1046/j.1461-0248.2001.00230.x</a>.</p></li>
+<li><p>Reef Check California. <a
+href="https://caseagrant.ucsd.edu/sites/default/files/SCMPA-21-Final-Report_0_0.pdf#page=59">Species
+Identification Reference</a>.</p></li>
+</ol>
+</div>
+<div id="team-contributions" class="section level2">
+<h2>9. Team Contributions</h2>
+<table>
+<colgroup>
+<col width="12%" />
+<col width="7%" />
+<col width="79%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Team Member</th>
+<th align="center">UNI</th>
+<th align="left">Contributions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Xinzhuo Zhu</td>
+<td align="center">cz2922</td>
+<td align="left">Species richness analysis, rarefaction, and sensitivity
+analysis</td>
+</tr>
+<tr class="even">
+<td align="left">Yuyao Jin</td>
+<td align="center">yj2931</td>
+<td align="left">Website design and development, analysis integration,
+and final report preparation</td>
+</tr>
+<tr class="odd">
+<td align="left">Xueying Jia</td>
+<td align="center">xj2357</td>
+<td align="left">Data collection, cleaning, and preparation of shared
+datasets</td>
+</tr>
+<tr class="even">
+<td align="left">Claire Liu</td>
+<td align="center">jl7322</td>
+<td align="left">Spatial analysis and interactive map development</td>
+</tr>
+<tr class="odd">
+<td align="left">Songyao Wang</td>
+<td align="center">sw4154</td>
+<td align="left">Species composition, species overlap, and depth
+analysis</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
