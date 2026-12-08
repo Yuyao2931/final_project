@@ -1,5 +1,5 @@
 ---
-title: "Spacial_map"
+title: "Spacial Map"
 output: html_document
 ---
 
