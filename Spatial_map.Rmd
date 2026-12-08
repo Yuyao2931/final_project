@@ -270,11 +270,14 @@ dive_map =
     popupOptions = popupOptions(
       minWidth = 290,
       maxWidth = 350,
-      maxHeight = 400
+      maxHeight = 400,
+      autoPan = TRUE,
+      keepInView = TRUE,
+      autoPanPadding = c(25, 25)
     )
   ) |> 
   addLegend(
-  position = "bottomright",
+  position = "bottomleft",
   pal = pal,
   values = site_map_data$species_richness,
   title = "Recorded species"
