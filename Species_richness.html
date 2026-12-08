@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Recorded Fish Species Richness</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Dive Explorer</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="Spatial_map.html">Spatial Map</a>
+</li>
+<li>
+  <a href="Species_richness.html">Species Richness</a>
+</li>
+<li>
+  <a href="Species_composition.html">Species Composition</a>
+</li>
+<li>
+  <a href="report.html">Report</a>
+</li>
+<li>
+  <a href="https://github.com/Yuyao2931/final_project">
+    <span class="fa fa-github fa-lg"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Recorded Fish Species Richness</h1>
+
+</div>
+
+
+<div id="research-question-and-analytical-approach"
+class="section level2">
+<h2>Research question and analytical approach</h2>
+<p>How does recorded ray-finned fish species richness differ between
+Monterey Bay and Channel Islands National Marine Sanctuaries, and how
+might differences in survey coverage affect this comparison?</p>
+<p>We use the team’s cleaned 2018 PISCO survey data to compare recorded
+fish species richness, defined as the number of distinct species
+IDs.</p>
+<p>Because survey coverage differs between the two sanctuaries, we
+examine monthly and event-level richness and use rarefaction to compare
+richness under standardized survey-event counts.</p>
+</div>
+<div id="data-import-and-quality-checks" class="section level2">
+<h2>Data import and quality checks</h2>
+<pre class="r"><code>fish_records =
+  read_csv(
+    &quot;data/fish_records.csv&quot;,
+    show_col_types = FALSE
+  )
+
+survey_events =
+  read_csv(
+    &quot;data/survey_events.csv&quot;,
+    show_col_types = FALSE
+  )
+
+stopifnot(
+  !anyDuplicated(fish_records$id),
+  !anyDuplicated(survey_events$eventID),
+  !anyNA(fish_records$speciesid),
+  !anyNA(fish_records$eventID),
+  !anyNA(survey_events$eventID),
+  !anyNA(survey_events$month),
+  all(lubridate::year(survey_events$eventDate) == 2018),
+  all(fish_records$eventID %in% survey_events$eventID),
+  setequal(
+    unique(survey_events$sanctuary),
+    names(sanctuary_colors)
+  )
+)
+
+record_check =
+  survey_events |&gt;
+  select(eventID, retained_fish_records) |&gt;
+  left_join(
+    count(fish_records, eventID, name = &quot;n_records&quot;),
+    by = &quot;eventID&quot;
+  ) |&gt;
+  mutate(n_records = replace_na(n_records, 0L))
+
+stopifnot(
+  all(
+    record_check$retained_fish_records ==
+      record_check$n_records
+  )
+)
+
+event_key =
+  survey_events |&gt;
+  select(eventID, sanctuary, month)
+
+stopifnot(
+  nrow(
+    anti_join(
+      fish_records,
+      event_key,
+      by = c(&quot;eventID&quot;, &quot;sanctuary&quot;, &quot;month&quot;)
+    )
+  ) == 0
+)</code></pre>
+<p>The shared dataset contains 9,813 retained fish records and 1,250
+survey events. The occurrence and event identifiers are unique within
+their respective tables, and retained record counts agree between
+files.</p>
+<p>Survey effort is measured using all survey events, including events
+without retained fish records.</p>
+</div>
+<div id="overall-recorded-richness-and-survey-effort"
+class="section level2">
+<h2>Overall recorded richness and survey effort</h2>
+<pre class="r"><code>richness_summary =
+  fish_records |&gt;
+  group_by(sanctuary) |&gt;
+  summarize(
+    recorded_species = n_distinct(speciesid),
+    fish_records = n(),
+    .groups = &quot;drop&quot;
+  ) |&gt;
+  left_join(
+    survey_events |&gt;
+      group_by(sanctuary) |&gt;
+      summarize(
+        survey_events = n_distinct(eventID),
+        surveyed_locations = n_distinct(
+          decimalLongitude, decimalLatitude
+        ),
+        months_covered = n_distinct(month),
+        .groups = &quot;drop&quot;
+      ),
+    by = &quot;sanctuary&quot;
+  )
+
+richness_summary |&gt;
+  mutate(across(where(is.numeric), fmt)) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;,
+      &quot;Recorded species&quot;,
+      &quot;Retained fish records&quot;,
+      &quot;Survey events&quot;,
+      &quot;Survey coordinates&quot;,
+      &quot;Months covered&quot;
+    )
+  )</code></pre>
+<table>
+<colgroup>
+<col width="15%" />
+<col width="16%" />
+<col width="21%" />
+<col width="13%" />
+<col width="18%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="left">Recorded species</th>
+<th align="left">Retained fish records</th>
+<th align="left">Survey events</th>
+<th align="left">Survey coordinates</th>
+<th align="left">Months covered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="left">32</td>
+<td align="left">5,125</td>
+<td align="left">521</td>
+<td align="left">24</td>
+<td align="left">3</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="left">38</td>
+<td align="left">4,688</td>
+<td align="left">729</td>
+<td align="left">26</td>
+<td align="left">3</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>richness_summary |&gt;
+  ggplot(
+    aes(
+      x = sanctuary,
+      y = recorded_species,
+      fill = sanctuary
+    )
+  ) +
+  geom_col(width = 0.58, show.legend = FALSE) +
+  geom_text(
+    aes(label = recorded_species),
+    vjust = -0.5,
+    size = 4.5
+  ) +
+  scale_fill_manual(values = sanctuary_colors) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = &quot;Recorded fish species richness by sanctuary&quot;,
+    subtitle = &quot;All available survey months in 2018&quot;,
+    x = NULL,
+    y = &quot;Distinct recorded species&quot;
+  ) +
+  richness_theme</code></pre>
+<p><img src="Species_richness_files/figure-html/overall-plot-1.png" alt="" width="1200" /></p>
+<p>Monterey Bay recorded 38 species, compared with 32 in Channel
+Islands.</p>
+<p>Monterey Bay had 729 survey events, while Channel Islands had 521.
+However, Channel Islands had more retained fish records.</p>
+<p>A retained fish record is not necessarily equivalent to a unique
+individual fish. Differences in survey events, sampling locations, and
+temporal coverage complicate the interpretation of cumulative species
+richness.</p>
+</div>
+<div id="monthly-survey-coverage" class="section level2">
+<h2>Monthly survey coverage</h2>
+<pre class="r"><code>monthly_summary =
+  survey_events |&gt;
+  count(
+    sanctuary, month,
+    name = &quot;survey_events&quot;
+  ) |&gt;
+  left_join(
+    fish_records |&gt;
+      group_by(sanctuary, month) |&gt;
+      summarize(
+        fish_records = n(),
+        recorded_species = n_distinct(speciesid),
+        .groups = &quot;drop&quot;
+      ),
+    by = c(&quot;sanctuary&quot;, &quot;month&quot;)
+  ) |&gt;
+  mutate(
+    across(
+      c(fish_records, recorded_species),
+      ~replace_na(.x, 0L)
+    )
+  ) |&gt;
+complete(
+  sanctuary,
+  month = full_seq(month, 1)
+)
+
+monthly_summary |&gt;
+  mutate(
+    month = month.abb[month],
+    across(
+      where(is.numeric),
+      ~if_else(is.na(.x), &quot;—&quot;, fmt(.x))
+    )
+  ) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;, &quot;Month&quot;, &quot;Survey events&quot;,
+      &quot;Retained fish records&quot;, &quot;Recorded species&quot;
+    )
+  )</code></pre>
+<table>
+<colgroup>
+<col width="21%" />
+<col width="8%" />
+<col width="18%" />
+<col width="29%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="left">Month</th>
+<th align="left">Survey events</th>
+<th align="left">Retained fish records</th>
+<th align="left">Recorded species</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="left">Jul</td>
+<td align="left">—</td>
+<td align="left">—</td>
+<td align="left">—</td>
+</tr>
+<tr class="even">
+<td align="left">Channel Islands</td>
+<td align="left">Aug</td>
+<td align="left">319</td>
+<td align="left">2,946</td>
+<td align="left">29</td>
+</tr>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="left">Sep</td>
+<td align="left">175</td>
+<td align="left">1,927</td>
+<td align="left">28</td>
+</tr>
+<tr class="even">
+<td align="left">Channel Islands</td>
+<td align="left">Oct</td>
+<td align="left">27</td>
+<td align="left">252</td>
+<td align="left">22</td>
+</tr>
+<tr class="odd">
+<td align="left">Monterey Bay</td>
+<td align="left">Jul</td>
+<td align="left">192</td>
+<td align="left">1,579</td>
+<td align="left">29</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="left">Aug</td>
+<td align="left">207</td>
+<td align="left">1,309</td>
+<td align="left">27</td>
+</tr>
+<tr class="odd">
+<td align="left">Monterey Bay</td>
+<td align="left">Sep</td>
+<td align="left">330</td>
+<td align="left">1,800</td>
+<td align="left">29</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="left">Oct</td>
+<td align="left">—</td>
+<td align="left">—</td>
+<td align="left">—</td>
+</tr>
+</tbody>
+</table>
+<p>A dash indicates that no survey events were available for the
+corresponding month. It does not indicate the absence of fish.</p>
+<pre class="r"><code>monthly_summary |&gt;
+  pivot_longer(
+    c(survey_events, fish_records, recorded_species),
+    names_to = &quot;metric&quot;,
+    values_to = &quot;value&quot;
+  ) |&gt;
+  mutate(
+    metric = factor(
+      metric,
+      levels = c(
+        &quot;survey_events&quot;,
+        &quot;fish_records&quot;,
+        &quot;recorded_species&quot;
+      ),
+      labels = c(
+        &quot;Survey events&quot;,
+        &quot;Retained fish records&quot;,
+        &quot;Recorded species&quot;
+      )
+    )
+  ) |&gt;
+  filter(!is.na(value)) |&gt;
+  ggplot(
+    aes(
+      x = factor(
+        month,
+        levels = sort(unique(monthly_summary$month)),
+        labels = month.abb[
+          sort(unique(monthly_summary$month))
+        ]
+      ),
+      y = value,
+      fill = sanctuary
+    )
+  ) +
+  geom_col(
+    position = position_dodge2(
+      width = 0.8, preserve = &quot;single&quot;
+    ),
+    width = 0.7
+  ) +
+  facet_wrap(
+    ~metric,
+    scales = &quot;free_y&quot;,
+    ncol = 1
+  ) +
+  scale_fill_manual(values = sanctuary_colors) +
+  scale_x_discrete(drop = FALSE) +
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = &quot;Survey coverage and recorded richness by month&quot;,
+    subtitle = &quot;Temporal coverage differs between sanctuaries&quot;,
+    x = NULL,
+    y = NULL,
+    fill = NULL,
+    caption = &quot;Missing bars represent months without survey events.&quot;
+  ) +
+  richness_theme +
+  theme(panel.spacing = grid::unit(1, &quot;lines&quot;))</code></pre>
+<p><img src="Species_richness_files/figure-html/monthly-plot-1.png" alt="" width="1200" /></p>
+<p>Monterey Bay was surveyed from July through September, while Channel
+Islands was surveyed from August through October. Comparing all
+available months may therefore introduce differences related to temporal
+coverage.</p>
+<p>Because only one year is represented, these data cannot establish
+recurring seasonal patterns.</p>
+</div>
+<div id="comparison-restricted-to-shared-months" class="section level2">
+<h2>Comparison restricted to shared months</h2>
+<pre class="r"><code>shared_months =
+  survey_events |&gt;
+  distinct(sanctuary, month) |&gt;
+  count(month) |&gt;
+  filter(n == n_distinct(survey_events$sanctuary)) |&gt;
+  pull(month)
+
+stopifnot(length(shared_months) &gt; 0)
+
+shared_label =
+  paste(
+    month.name[sort(shared_months)],
+    collapse = &quot;–&quot;
+  )
+
+shared_fish =
+  fish_records |&gt;
+  filter(month %in% shared_months)
+
+shared_events =
+  survey_events |&gt;
+  filter(month %in% shared_months)
+
+shared_summary =
+  shared_fish |&gt;
+  group_by(sanctuary) |&gt;
+  summarize(
+    recorded_species = n_distinct(speciesid),
+    fish_records = n(),
+    .groups = &quot;drop&quot;
+  ) |&gt;
+  left_join(
+    count(
+      shared_events,
+      sanctuary,
+      name = &quot;survey_events&quot;
+    ),
+    by = &quot;sanctuary&quot;
+  )
+
+shared_summary |&gt;
+  mutate(across(where(is.numeric), fmt)) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;,
+      &quot;Recorded species&quot;,
+      &quot;Retained fish records&quot;,
+      &quot;Survey events&quot;
+    )
+  )</code></pre>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="24%" />
+<col width="31%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="left">Recorded species</th>
+<th align="left">Retained fish records</th>
+<th align="left">Survey events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="left">32</td>
+<td align="left">4,873</td>
+<td align="left">494</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="left">33</td>
+<td align="left">3,109</td>
+<td align="left">537</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>bind_rows(
+  richness_summary |&gt;
+    select(sanctuary, recorded_species) |&gt;
+    mutate(period = &quot;All surveyed months&quot;),
+
+  shared_summary |&gt;
+    select(sanctuary, recorded_species) |&gt;
+    mutate(period = shared_label)
+) |&gt;
+  mutate(
+    period = factor(
+      period,
+      levels = c(&quot;All surveyed months&quot;, shared_label)
+    )
+  ) |&gt;
+  ggplot(
+    aes(
+      x = period,
+      y = recorded_species,
+      fill = sanctuary
+    )
+  ) +
+  geom_col(
+    position = position_dodge(width = 0.75),
+    width = 0.65
+  ) +
+  geom_text(
+    aes(label = recorded_species),
+    position = position_dodge(width = 0.75),
+    vjust = -0.5
+  ) +
+  scale_fill_manual(values = sanctuary_colors) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = &quot;The richness gap narrows in shared survey months&quot;,
+    x = NULL,
+    y = &quot;Distinct recorded species&quot;,
+    fill = NULL
+  ) +
+  richness_theme</code></pre>
+<p><img src="Species_richness_files/figure-html/shared-plot-1.png" alt="" width="1200" /></p>
+<p>Restricting the analysis to August–September changes the observed
+richness gap from 6 to 1 species.</p>
+<p>Monterey Bay and Channel Islands recorded 33 and 32 species,
+respectively, during the shared months.</p>
+<p>This sensitivity to the observation window suggests that the original
+difference should not be interpreted as evidence of higher underlying
+biodiversity.</p>
+</div>
+<div id="event-level-species-richness" class="section level2">
+<h2>Event-level species richness</h2>
+<p>Cumulative richness does not necessarily describe the number of
+species recorded in a typical survey.</p>
+<p>To explore this distinction, we count distinct species within each
+survey event during the shared months. Events without retained fish
+records are assigned zero recorded species, rather than being
+interpreted as containing no fish.</p>
+<pre class="r"><code>event_richness =
+  shared_events |&gt;
+  select(sanctuary, month, eventID) |&gt;
+  left_join(
+    shared_fish |&gt;
+      distinct(sanctuary, eventID, speciesid) |&gt;
+      count(
+        sanctuary, eventID,
+        name = &quot;recorded_species&quot;
+      ),
+    by = c(&quot;sanctuary&quot;, &quot;eventID&quot;)
+  ) |&gt;
+  mutate(
+    recorded_species = replace_na(
+      recorded_species, 0L
+    )
+  )
+
+event_summary =
+  event_richness |&gt;
+  group_by(sanctuary) |&gt;
+  summarize(
+    n_events = n(),
+    mean_species = mean(recorded_species),
+    median_species = median(recorded_species),
+    iqr_species = IQR(recorded_species),
+    zero_events = sum(recorded_species == 0),
+    pct_zero = mean(recorded_species == 0),
+    .groups = &quot;drop&quot;
+  )
+
+event_summary |&gt;
+  mutate(
+    mean_species = fmt(mean_species, 2),
+    pct_zero = scales::percent(
+      pct_zero, accuracy = 0.1
+    )
+  ) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;, &quot;Events&quot;, &quot;Mean&quot;, &quot;Median&quot;,
+      &quot;IQR&quot;, &quot;Zero retained species&quot;, &quot;Percent zero&quot;
+    )
+  )</code></pre>
+<table>
+<colgroup>
+<col width="21%" />
+<col width="9%" />
+<col width="6%" />
+<col width="9%" />
+<col width="5%" />
+<col width="29%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="right">Events</th>
+<th align="left">Mean</th>
+<th align="right">Median</th>
+<th align="right">IQR</th>
+<th align="right">Zero retained species</th>
+<th align="left">Percent zero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="right">494</td>
+<td align="left">3.84</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td align="right">61</td>
+<td align="left">12.3%</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="right">537</td>
+<td align="left">2.29</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">105</td>
+<td align="left">19.6%</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>event_richness |&gt;
+  ggplot(
+    aes(
+      x = sanctuary,
+      y = recorded_species,
+      color = sanctuary
+    )
+  ) +
+  geom_jitter(
+    position = position_jitter(
+      width = 0.17,
+      height = 0,
+      seed = 8105
+    ),
+    alpha = 0.13,
+    size = 1.25,
+    show.legend = FALSE
+  ) +
+  geom_boxplot(
+    aes(fill = sanctuary),
+    width = 0.32,
+    alpha = 0.25,
+    outlier.shape = NA,
+    show.legend = FALSE
+  ) +
+  scale_color_manual(values = sanctuary_colors) +
+  scale_fill_manual(values = sanctuary_colors) +
+  scale_y_continuous(
+  limits = c(0, NA),
+  breaks = seq(0, 12, by = 2)
+) +
+  labs(
+    title = &quot;Recorded species richness varies across survey events&quot;,
+    subtitle = paste(shared_label, &quot;2018&quot;),
+    x = NULL,
+    y = &quot;Distinct recorded species per event&quot;,
+    caption = &quot;Each point represents one survey event.&quot;
+  ) +
+  richness_theme</code></pre>
+<p><img src="Species_richness_files/figure-html/event-level-plot-1.png" alt="" width="1200" /></p>
+<p>The mean recorded richness per event was 2.29 in Monterey Bay and
+3.84 in Channel Islands.</p>
+<p>The corresponding medians were 2 and 3.</p>
+<p>Although Monterey Bay recorded more species cumulatively, Channel
+Islands recorded more species per survey event on average in the current
+dataset.</p>
+<p>These summaries remain sensitive to monthly survey effort, survey
+conditions, and record retention. A scientific survey event is not
+equivalent to a recreational dive.</p>
+</div>
+<div id="event-based-rarefaction" class="section level2">
+<h2>Event-based rarefaction</h2>
+<p>To compare richness at equivalent numbers of survey events, we use
+sample-based rarefaction following the general approach described by <a
+href="https://doi.org/10.1046/j.1461-0248.2001.00230.x">Gotelli and
+Colwell (2001)</a>.</p>
+<p>For a species recorded in q out of N events, the probability of
+recording that species in a random subset of m events sampled without
+replacement is:</p>
+<p><span class="math display">\[
+P = 1 - \frac{\binom{N-q}{m}}{\binom{N}{m}}
+\]</span></p>
+<p>Summing these probabilities across species gives the expected number
+of distinct recorded species.</p>
+<p>All survey events are included, even those without retained fish
+records. This is a descriptive standardization of observed richness
+rather than an estimate of true biodiversity.</p>
+<pre class="r"><code>incidence =
+  shared_fish |&gt;
+  distinct(sanctuary, eventID, speciesid) |&gt;
+  count(sanctuary, speciesid, name = &quot;q&quot;)
+
+event_totals =
+  shared_events |&gt;
+  count(sanctuary, name = &quot;N&quot;)
+
+max_common_events =
+  min(event_totals$N)
+
+expected_richness = function(q, N, m) {
+
+  # q: number of events recording a species
+  # N: total available survey events
+  # m: number of selected survey events
+
+  sum(
+    -expm1(
+      lchoose(N - q, m) - lchoose(N, m)
+    )
+  )
+}
+
+rarefaction =
+  incidence |&gt;
+  left_join(event_totals, by = &quot;sanctuary&quot;) |&gt;
+  group_by(sanctuary) |&gt;
+  reframe(
+    sampled_events = 0:max_common_events,
+    expected_species = map_dbl(
+      sampled_events,
+      ~expected_richness(q, first(N), .x)
+    )
+  )
+
+reference_events =
+  sort(
+    unique(
+      c(
+        c(100, 250)[c(100, 250) &lt;= max_common_events],
+        max_common_events
+      )
+    )
+  )
+
+rarefaction |&gt;
+  filter(sampled_events %in% reference_events) |&gt;
+  mutate(
+    expected_species = fmt(expected_species, 2)
+  ) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;,
+      &quot;Survey events sampled&quot;,
+      &quot;Expected recorded species&quot;
+    )
+  )</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="right">Survey events sampled</th>
+<th align="left">Expected recorded species</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="right">100</td>
+<td align="left">25.26</td>
+</tr>
+<tr class="even">
+<td align="left">Channel Islands</td>
+<td align="right">250</td>
+<td align="left">29.56</td>
+</tr>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="right">494</td>
+<td align="left">32.00</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="right">100</td>
+<td align="left">23.72</td>
+</tr>
+<tr class="odd">
+<td align="left">Monterey Bay</td>
+<td align="right">250</td>
+<td align="left">29.07</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="right">494</td>
+<td align="left">32.59</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>rarefaction |&gt;
+  ggplot(
+    aes(
+      x = sampled_events,
+      y = expected_species,
+      color = sanctuary
+    )
+  ) +
+  geom_line(linewidth = 1.1) +
+  geom_point(
+    data = rarefaction |&gt;
+      filter(sampled_events %in% reference_events),
+    size = 2.5
+  ) +
+  scale_color_manual(values = sanctuary_colors) +
+  scale_x_continuous(
+    breaks = c(0, reference_events)
+  ) +
+  scale_y_continuous(limits = c(0, NA)) +
+  labs(
+    title = &quot;Expected recorded richness at equal survey effort&quot;,
+    subtitle = paste(
+      &quot;Event-based rarefaction,&quot;, shared_label, &quot;2018&quot;
+    ),
+    x = &quot;Number of randomly selected survey events&quot;,
+    y = &quot;Expected recorded species&quot;,
+    color = NULL,
+    caption = &quot;Curves show expectations, not confidence intervals.&quot;
+  ) +
+  richness_theme</code></pre>
+<p><img src="Species_richness_files/figure-html/rarefaction-plot-1.png" alt="" width="1200" /></p>
+<p>At 494 survey events, expected recorded richness was 32.59 species in
+Monterey Bay and 32.00 in Channel Islands.</p>
+<p>The curves illustrate how the relative comparison changes with
+sampling effort. However, equalizing total survey counts does not
+necessarily balance the number of events within each month.</p>
+</div>
+<div id="month-stratified-sensitivity-analysis" class="section level2">
+<h2>Month-stratified sensitivity analysis</h2>
+<p>Even within the shared months, the distribution of survey events
+differs between sanctuaries.</p>
+<p>We therefore extend the previous analysis by selecting the same
+number of events within each month for both sanctuaries. The smaller
+available monthly event count determines the matched sample size.</p>
+<pre class="r"><code>month_effort =
+  shared_events |&gt;
+  count(sanctuary, month, name = &quot;N&quot;)
+
+month_targets =
+  month_effort |&gt;
+  group_by(month) |&gt;
+  summarize(
+    m = min(N),
+    .groups = &quot;drop&quot;
+  )
+
+month_effort |&gt;
+  left_join(month_targets, by = &quot;month&quot;) |&gt;
+  mutate(month = month.name[month]) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;,
+      &quot;Month&quot;,
+      &quot;Available events&quot;,
+      &quot;Events selected&quot;
+    )
+  )</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="left">Month</th>
+<th align="right">Available events</th>
+<th align="right">Events selected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="left">August</td>
+<td align="right">319</td>
+<td align="right">207</td>
+</tr>
+<tr class="even">
+<td align="left">Channel Islands</td>
+<td align="left">September</td>
+<td align="right">175</td>
+<td align="right">175</td>
+</tr>
+<tr class="odd">
+<td align="left">Monterey Bay</td>
+<td align="left">August</td>
+<td align="right">207</td>
+<td align="right">207</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="left">September</td>
+<td align="right">330</td>
+<td align="right">175</td>
+</tr>
+</tbody>
+</table>
+<p>For each species, we calculate its probability of not being recorded
+in the randomly selected events within each month. Multiplying these
+probabilities across independently sampled months gives the probability
+of not recording that species in any selected event.</p>
+<p>One minus this probability gives the probability of recording the
+species at least once. Summing over species gives expected richness.</p>
+<pre class="r"><code>month_incidence =
+  shared_fish |&gt;
+  distinct(sanctuary, month, eventID, speciesid) |&gt;
+  count(
+    sanctuary, speciesid, month,
+    name = &quot;q&quot;
+  ) |&gt;
+  complete(
+    nesting(sanctuary, speciesid),
+    month = shared_months,
+    fill = list(q = 0L)
+  ) |&gt;
+  left_join(
+    month_effort,
+    by = c(&quot;sanctuary&quot;, &quot;month&quot;)
+  ) |&gt;
+  left_join(
+    month_targets,
+    by = &quot;month&quot;
+  )
+
+stopifnot(
+  !anyNA(month_incidence$N),
+  !anyNA(month_incidence$m),
+  all(month_incidence$q &lt;= month_incidence$N),
+  all(month_incidence$m &lt;= month_incidence$N)
+)
+
+stratified_summary =
+  month_incidence |&gt;
+  mutate(
+    log_p_absent =
+      lchoose(N - q, m) - lchoose(N, m)
+  ) |&gt;
+  group_by(sanctuary, speciesid) |&gt;
+  summarize(
+    p_recorded = -expm1(sum(log_p_absent)),
+    .groups = &quot;drop&quot;
+  ) |&gt;
+  group_by(sanctuary) |&gt;
+  summarize(
+    expected_species = sum(p_recorded),
+    .groups = &quot;drop&quot;
+  )
+
+matched_total =
+  sum(month_targets$m)
+
+stopifnot(
+  all(stratified_summary$expected_species &gt;= 0),
+  all(
+    stratified_summary$expected_species &lt;=
+      shared_summary$recorded_species[
+        match(
+          stratified_summary$sanctuary,
+          shared_summary$sanctuary
+        )
+      ] + 1e-8
+  )
+)
+
+stratified_summary |&gt;
+  mutate(
+    sampled_events = matched_total,
+    expected_species = fmt(expected_species, 2)
+  ) |&gt;
+  select(
+    sanctuary, sampled_events, expected_species
+  ) |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Sanctuary&quot;,
+      &quot;Matched survey events&quot;,
+      &quot;Expected recorded species&quot;
+    )
+  )</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Sanctuary</th>
+<th align="right">Matched survey events</th>
+<th align="left">Expected recorded species</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Channel Islands</td>
+<td align="right">382</td>
+<td align="left">31.28</td>
+</tr>
+<tr class="even">
+<td align="left">Monterey Bay</td>
+<td align="right">382</td>
+<td align="left">31.38</td>
+</tr>
+</tbody>
+</table>
+<p>After matching 382 survey events per sanctuary across the shared
+months, expected recorded richness was 31.38 in Monterey Bay and 31.28
+in Channel Islands.</p>
+<p>The resulting absolute difference was approximately 0.10 species.</p>
+</div>
+<div id="comparing-the-analytical-approaches" class="section level2">
+<h2>Comparing the analytical approaches</h2>
+<pre class="r"><code>comparison =
+  bind_rows(
+    richness_summary |&gt;
+      transmute(
+        sanctuary,
+        richness = recorded_species,
+        approach = &quot;All surveyed months&quot;,
+        type = &quot;Observed&quot;
+      ),
+
+    shared_summary |&gt;
+      transmute(
+        sanctuary,
+        richness = recorded_species,
+        approach = &quot;Shared months&quot;,
+        type = &quot;Observed&quot;
+      ),
+
+    rarefaction |&gt;
+      filter(sampled_events == max_common_events) |&gt;
+      transmute(
+        sanctuary,
+        richness = expected_species,
+        approach = &quot;Equal total events&quot;,
+        type = &quot;Expected&quot;
+      ),
+
+    stratified_summary |&gt;
+      transmute(
+        sanctuary,
+        richness = expected_species,
+        approach = &quot;Equal events by month&quot;,
+        type = &quot;Expected&quot;
+      )
+  ) |&gt;
+  mutate(
+    approach = factor(
+      approach,
+      levels = rev(
+        c(
+          &quot;All surveyed months&quot;,
+          &quot;Shared months&quot;,
+          &quot;Equal total events&quot;,
+          &quot;Equal events by month&quot;
+        )
+      )
+    )
+  )
+
+comparison |&gt;
+  mutate(
+    y_position =
+      as.numeric(approach) +
+      if_else(sanctuary == mb, 0.17, -0.17)
+  ) |&gt;
+  ggplot(
+    aes(
+      x = richness,
+      y = y_position,
+      color = sanctuary
+    )
+  ) +
+  geom_point(
+    aes(shape = type),
+    size = 3.5
+  ) +
+  geom_text(
+    aes(
+      label = if_else(
+        type == &quot;Observed&quot;,
+        fmt(richness),
+        fmt(richness, 2)
+      )
+    ),
+    hjust = -0.4,
+    size = 3.5,
+    show.legend = FALSE
+  ) +
+  scale_color_manual(values = sanctuary_colors) +
+  scale_shape_manual(
+    values = c(&quot;Observed&quot; = 16, &quot;Expected&quot; = 17)
+  ) +
+  scale_y_continuous(
+    breaks = 1:4,
+    labels = levels(comparison$approach)
+  ) +
+  scale_x_continuous(
+    limits = c(0, NA),
+    expand = expansion(mult = c(0, 0.22))
+  ) +
+  labs(
+    title = &quot;The richness comparison changes with sampling effort&quot;,
+    subtitle = &quot;Observed counts and standardized expectations&quot;,
+    x = &quot;Recorded or expected number of species&quot;,
+    y = NULL,
+    color = NULL,
+    shape = NULL,
+    caption = paste(
+      &quot;Equal total events:&quot;, max_common_events,
+      &quot;| Month-matched events:&quot;, matched_total,
+      &quot;per sanctuary&quot;
+    )
+  ) +
+  richness_theme +
+  theme(
+    panel.grid.major.x = element_line(color = &quot;grey92&quot;),
+    panel.grid.major.y = element_blank()
+  )</code></pre>
+<p><img src="Species_richness_files/figure-html/sensitivity-plot-1.png" alt="" width="1200" /></p>
+</div>
+<div id="discussion-and-limitations" class="section level2">
+<h2>Discussion and limitations</h2>
+<p>Monterey Bay recorded more fish species overall, but the richness gap
+decreased from 6 species to 1 when the comparison was restricted to
+shared months.</p>
+<p>Channel Islands had higher mean recorded richness per survey event.
+The two rarefaction analyses also yielded similar expected richness
+between sanctuaries under their respective sampling schemes. Because the
+analyses use different sample sizes, their differences cannot be
+attributed solely to monthly matching.</p>
+<p>Our findings highlight the importance of survey coverage when
+comparing recorded biodiversity. However, the data represent selected
+survey locations in 2018, and standardizing event counts does not
+account for differences in habitat, depth, survey duration, or record
+retention.</p>
+<p>These results do not establish equivalent biodiversity or identify a
+definitively better sanctuary for recreational diving.</p>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

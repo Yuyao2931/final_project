@@ -1,13 +1,7 @@
 ---
 title: "Which fish did the two sanctuaries share?"
 author: "Songyao Wang (sw4154)"
-output:
-  github_document: default
-  html_document:
-    self_contained: true
-    theme: null
-    highlight: null
-    mathjax: null
+output: html_document
 ---
 
 ```{r composition-setup, include=FALSE}

@@ -1,7 +1,7 @@
 
 ---
 title: "Recorded Fish Species Richness"
-output: github_document
+output: html_document
 ---
 
 ```{r setup, include=FALSE}

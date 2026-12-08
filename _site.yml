@@ -1,0 +1,23 @@
+name: "Dive Explorer"
+output_dir: "."
+
+navbar:
+  title: "Dive Explorer"
+  right:
+    - text: "Home"
+      href: index.html
+    - text: "Spatial Map"
+      href: Spatial_map.html
+    - text: "Species Richness"
+      href: Species_richness.html
+    - text: "Species Composition"
+      href: Species_composition.html
+    - text: "Report"
+      href: report.html
+    - icon: fa-github fa-lg
+      href: https://github.com/Yuyao2931/final_project
+
+output:
+  html_document:
+    theme: flatly
+    code_folding: hide
