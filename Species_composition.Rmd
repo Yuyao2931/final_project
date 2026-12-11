@@ -80,45 +80,40 @@ overlap = function(log) {
 same_month = overlap(common)
 ```
 
-```{r composition-style, results='asis', eval=web}
-cat('
+```{=html}
 <style>
-
 body {
   max-width: none !important;
   margin: 0 !important;
   padding: 90px 0 40px 0 !important;
-  font-family: "Lato", Arial, sans-serif !important;
-  font-size: 15px !important;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 15px;
   line-height: 1.6;
   color: #2c3e50;
 }
 
 .main-container {
   max-width: 940px !important;
-  margin: 0 auto !important;
+  margin: 0 auto;
 }
 
 h1.title {
-  font-size: 38px !important;
+  font-size: 38px;
 }
 
 h2 {
-  font-size: 30px !important;
+  font-size: 30px;
 }
 
 h3 {
-  font-size: 24px !important;
+  font-size: 24px;
 }
 
 table {
   width: 100%;
-  font-size: 15px !important;
-  border-collapse: collapse;
+  font-size: 15px;
 }
-
 </style>
-')
 ```
 
 The 2018 surveys recorded **`r n_all` fish species** across the Monterey Peninsula and Santa Cruz Island sites. **`r n_both` were recorded in both areas.** Even among those shared species, the fish that appeared most often differed sharply between the two locations.
