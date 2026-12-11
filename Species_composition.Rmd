@@ -82,6 +82,9 @@ same_month = overlap(common)
 
 ```{=html}
 <style>
+
+/* Page layout */
+
 body {
   max-width: none !important;
   margin: 0 !important;
@@ -97,6 +100,8 @@ body {
   margin: 0 auto;
 }
 
+/* Headings */
+
 h1.title {
   font-size: 38px;
 }
@@ -109,10 +114,70 @@ h3 {
   font-size: 24px;
 }
 
+/* Links, highlighted text, and images */
+
+a {
+  color: #00676b;
+}
+
+strong {
+  color: #00676b;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tables */
+
 table {
   width: 100%;
+  border-collapse: collapse;
   font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #d8e5e6;
+}
+
+table thead th {
+  background-color: #12485a;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eff7f6;
+}
+
+/* Interactive search and filter */
+
+input, select {
+  font: inherit;
+  max-width: 100%;
+  padding: .35rem;
+  border: 1px solid #839da2;
+  border-radius: 4px;
+}
+
+#tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+#inventory {
+  overflow-x: auto;
+}
+
+#inventory td:first-child {
+  font-style: italic;
+}
+
 </style>
 ```
 
