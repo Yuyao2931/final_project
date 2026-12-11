@@ -81,20 +81,38 @@ same_month = overlap(common)
 ```
 
 ```{r composition-style, results='asis', eval=web}
-cat('<style>
-body {max-width:850px;margin:0 auto;padding:2rem 5%;font:17px/1.6 system-ui,sans-serif;color:#173947}
-h1,h2 {line-height:1.18;color:#103e50;letter-spacing:-.025em}
-h1 {font-size:clamp(2rem,5vw,3rem);margin-bottom:.4rem}
-h2 {margin-top:2rem;border-top:1px solid #c9dedf;padding-top:1.4rem}
-.author {font-weight:400;color:#506a75;margin:.5rem 0 2rem}
-a {color:#00676b} strong {color:#00676b} img {max-width:100%;height:auto}
-table {width:100%;border-collapse:collapse;font-size:.91rem;font-variant-numeric:tabular-nums}
-th,td {padding:.45rem .6rem;border-bottom:1px solid #d8e5e6}
-th {background:#12485a;color:white} tr:nth-child(even) {background:#eff7f6}
-input,select {font:inherit;max-width:100%;padding:.35rem;border:1px solid #839da2;border-radius:4px}
-#tools {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
-#inventory {overflow-x:auto} #inventory td:first-child {font-style:italic}
-</style>')
+cat('
+body {
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #173947;
+  padding-top: 90px !important;
+}
+
+.main-container {
+  max-width: 940px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+    h1 {
+  font-size: 38px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+table {
+  width: 100%;
+  font-size: 15px;
+  border-collapse: collapse;
+}')
 ```
 
 The 2018 surveys recorded **`r n_all` fish species** across the Monterey Peninsula and Santa Cruz Island sites. **`r n_both` were recorded in both areas.** Even among those shared species, the fish that appeared most often differed sharply between the two locations.
