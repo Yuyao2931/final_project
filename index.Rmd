@@ -334,10 +334,6 @@ Our analysis focuses on **Monterey Bay and Channel Islands National Marine Sanct
     and key findings in a short video.
   </p>
 
-  <span class="youtube-btn pending">
-    <i class="fa-brands fa-youtube"></i>
-    Watch on YouTube
-  </span>
 
   <p class="team-caption" style="margin-top: 12px;">
     <a class="youtube-btn"
